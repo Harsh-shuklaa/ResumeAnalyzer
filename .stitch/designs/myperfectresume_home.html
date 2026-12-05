@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Resume Intelligence — AI-Powered ATS &amp; NLP Resume Scorer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#ffdad6",
+            "surface-variant": "#dae2fd",
+            "primary": "#004ac6",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#0053db",
+            "on-secondary-fixed-variant": "#783200",
+            "secondary-fixed-dim": "#ffb690",
+            "on-primary-fixed": "#00174b",
+            "surface-container": "#eaedff",
+            "inverse-surface": "#283044",
+            "on-secondary-container": "#5c2400",
+            "primary-fixed": "#dbe1ff",
+            "secondary-container": "#fd761a",
+            "surface-bright": "#faf8ff",
+            "error": "#ba1a1a",
+            "primary-container": "#2563eb",
+            "inverse-on-surface": "#eef0ff",
+            "surface-container-highest": "#dae2fd",
+            "inverse-primary": "#b4c5ff",
+            "on-tertiary-container": "#bdffdb",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "background": "#faf8ff",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#341100",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary-fixed": "#002113",
+            "outline": "#737686",
+            "on-primary-fixed-variant": "#003ea8",
+            "tertiary": "#006242",
+            "secondary-fixed": "#ffdbca",
+            "on-tertiary-fixed-variant": "#005236",
+            "outline-variant": "#c3c6d7",
+            "tertiary-container": "#007d55",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-surface": "#131b2e",
+            "on-background": "#131b2e",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface": "#faf8ff",
+            "on-surface-variant": "#434655",
+            "surface-dim": "#d2d9f4",
+            "tertiary-fixed": "#6ffbbe",
+            "on-primary-container": "#eeefff",
+            "secondary": "#9d4300"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .card-elevation {
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .gauge-ring {
+      transition: stroke-dashoffset 1s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">psychology</span>
+</div>
+<span class="font-title-md text-title-md font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">Smart Resume Intelligence</span>
+</a>
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#workflow">Resume Checker</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#preview-card">Saved Reports</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#workflow">How It Works</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-on-tertiary-container text-tertiary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>ML Engine Ready</span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150" onclick="triggerScanFocus()" type="button">
+          Check Resume
+        </button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<section class="bg-gradient-to-b from-surface-container-low via-surface-bright to-surface-container-lowest pt-14 pb-20 border-b border-outline-variant/60">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-fixed text-primary font-label-md text-label-md border border-primary-fixed-dim/50">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>AI-Powered ATS &amp; NLP Resume Scorer</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+              Beat the ATS &amp; Land More Interviews.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Upload your resume and target job description. Our TF-IDF Cosine Similarity &amp; Logistic Regression engine scores your fit and pinpoints missing skills in seconds.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<button class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-secondary-container text-on-primary font-label-lg text-label-lg hover:bg-secondary active:scale-95 transition-all duration-150 shadow-sm" onclick="triggerScanFocus()" type="button">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span>Analyze My Resume</span>
+</button>
+<button class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all duration-150" onclick="highlightSampleReport()" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">analytics</span>
+<span>Try Sample Report</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-6 pt-4 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>Instant ATS Keyword Match</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span>Zero Data Retention</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 sm:p-8 card-elevation transition-all duration-300" id="preview-card">
+<div class="flex items-center justify-between pb-5 border-b border-outline-variant/70">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Live Sample Report</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">ATS Diagnostic Summary</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">work</span>
+<span>Machine Learning Engineer (72%)</span>
+</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center py-6 border-b border-outline-variant/70">
+<div class="sm:col-span-5 flex flex-col items-center justify-center">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<svg class="w-36 h-36 -rotate-90" viewbox="0 0 120 120">
+<circle class="text-surface-container-high" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-tertiary gauge-ring" cx="60" cy="60" fill="none" r="50" stroke="currentColor" stroke-dasharray="314.16" stroke-dashoffset="50.26" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline-lg text-headline-lg text-on-surface">84%</span>
+<span class="font-label-md text-label-md text-tertiary">Strong Fit</span>
+</div>
+</div>
+</div>
+<div class="sm:col-span-7 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">TF-IDF Cosine Similarity</span>
+<span class="font-label-md text-label-md text-on-surface">0.84 / 1.00</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 84%;"></div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Role Classification Confidence</span>
+<span class="font-label-md text-label-md text-primary">72% Match</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+</div>
+<div class="pt-6 space-y-5">
+<div>
+<div class="flex items-center gap-2 mb-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+<span class="font-label-lg text-label-lg text-on-surface">Matched Skills</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-on-tertiary-container text-tertiary font-label-md text-label-md">Python</span>
+<span class="px-3 py-1 rounded-full bg-on-tertiary-container text-tertiary font-label-md text-label-md">PyTorch</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">NLP</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">FastAPI</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">warning</span>
+<span class="font-label-lg text-label-lg text-on-surface">Missing Skills</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Kubernetes</span>
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Kubeflow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-surface-container-lowest" id="workflow">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">How It Works</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-2">Three Steps to an Interview-Ready Resume</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 card-elevation flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">upload_file</span>
+</div>
+<span class="font-label-md text-label-md px-2.5 py-1 rounded-full bg-surface-container-low text-primary">Step 01</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1. Upload Resume &amp; JD</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Drop your PDF or DOCX resume alongside the target job description to initialize instant text extraction.
+            </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 card-elevation flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-on-tertiary-container text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">model_training</span>
+</div>
+<span class="font-label-md text-label-md px-2.5 py-1 rounded-full bg-on-tertiary-container text-tertiary">Step 02</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2. ML &amp; TF-IDF Scoring</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Our NLP pipeline computes TF-IDF Cosine Similarity and Logistic Regression role fit in real time.
+            </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 card-elevation flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+<span class="font-label-md text-label-md px-2.5 py-1 rounded-full bg-surface-container-low text-primary">Step 03</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3. Fix Skill Gaps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Review missing high-impact keywords and tailor your bullet points to pass automated ATS filters.
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline docked full-width bottom-0">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-6 gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+        © 2025 Smart Resume Intelligence. All rights reserved.
+      </p>
+<div class="flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-150" href="#">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+    function highlightSampleReport() {
+      const card = document.getElementById('preview-card');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('ring-2', 'ring-primary-container');
+      setTimeout(() => {
+        card.classList.remove('ring-2', 'ring-primary-container');
+      }, 1400);
+    }
+
+    function triggerScanFocus() {
+      const workflow = document.getElementById('workflow');
+      workflow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body></html>
