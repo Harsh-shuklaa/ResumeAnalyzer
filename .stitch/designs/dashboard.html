@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
+<html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Smart Resume Intelligence</title>
+<title>Career Dashboard — SmartHire AI</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -16,53 +16,53 @@
       theme: {
         extend: {
           "colors": {
-            "surface-container-lowest": "#060e20",
-            "on-error-container": "#ffdad6",
-            "surface-tint": "#c0c1ff",
-            "on-background": "#dae2fd",
-            "surface-container": "#171f33",
-            "tertiary": "#ffb783",
-            "inverse-surface": "#dae2fd",
-            "error-container": "#93000a",
-            "on-primary-fixed": "#07006c",
-            "on-surface": "#dae2fd",
-            "primary-container": "#8083ff",
-            "surface-bright": "#31394d",
-            "on-primary-fixed-variant": "#2f2ebe",
-            "surface": "#0b1326",
-            "background": "#0b1326",
-            "on-tertiary-container": "#452000",
-            "tertiary-container": "#d97721",
-            "secondary": "#5de6ff",
-            "outline": "#908fa0",
-            "primary-fixed": "#e1e0ff",
-            "on-error": "#690005",
-            "on-tertiary-fixed-variant": "#703700",
-            "surface-variant": "#2d3449",
-            "error": "#ffb4ab",
-            "secondary-container": "#00cbe6",
-            "on-secondary-container": "#00515d",
-            "surface-container-low": "#131b2e",
-            "on-secondary-fixed": "#001f25",
-            "on-tertiary": "#4f2500",
-            "surface-container-highest": "#2d3449",
-            "on-secondary": "#00363e",
-            "secondary-fixed": "#a2eeff",
-            "tertiary-fixed": "#ffdcc5",
-            "on-tertiary-fixed": "#301400",
-            "surface-container-high": "#222a3d",
-            "on-primary": "#1000a9",
-            "outline-variant": "#464554",
-            "on-surface-variant": "#c7c4d7",
-            "inverse-primary": "#494bd6",
-            "primary": "#c0c1ff",
-            "surface-dim": "#0b1326",
-            "primary-fixed-dim": "#c0c1ff",
-            "on-primary-container": "#0d0096",
-            "inverse-on-surface": "#283044",
-            "secondary-fixed-dim": "#2fd9f4",
-            "tertiary-fixed-dim": "#ffb783",
-            "on-secondary-fixed-variant": "#004e5a"
+            "secondary": "#712ae2",
+            "secondary-container": "#8a4cfc",
+            "error-container": "#ffdad6",
+            "surface-container": "#eaedff",
+            "tertiary-fixed-dim": "#68dba9",
+            "on-primary-fixed-variant": "#003ea8",
+            "surface-variant": "#dae2fd",
+            "on-primary": "#ffffff",
+            "surface": "#faf8ff",
+            "on-surface-variant": "#434655",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#85f8c4",
+            "surface-container-highest": "#dae2fd",
+            "inverse-primary": "#b4c5ff",
+            "on-primary-container": "#eeefff",
+            "error": "#ba1a1a",
+            "surface-dim": "#d2d9f4",
+            "primary-fixed": "#dbe1ff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#d2bbff",
+            "surface-tint": "#0053db",
+            "on-secondary-container": "#fffbff",
+            "on-tertiary-fixed-variant": "#005137",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "primary": "#004ac6",
+            "background": "#faf8ff",
+            "on-background": "#131b2e",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-tertiary-container": "#bdffdc",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#eaddff",
+            "on-tertiary-fixed": "#002114",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-error-container": "#93000a",
+            "primary-container": "#2563eb",
+            "surface-container-low": "#f2f3ff",
+            "on-surface": "#131b2e",
+            "surface-bright": "#faf8ff",
+            "inverse-on-surface": "#eef0ff",
+            "outline": "#737686",
+            "tertiary-container": "#007d57",
+            "tertiary": "#006243",
+            "outline-variant": "#c3c6d7",
+            "on-primary-fixed": "#00174b",
+            "inverse-surface": "#283044",
+            "on-secondary-fixed": "#25005a"
           },
           "borderRadius": {
             "DEFAULT": "0.25rem",
@@ -71,392 +71,441 @@
             "full": "9999px"
           },
           "spacing": {
-            "space-sm": "0.5rem",
-            "space-md": "1rem",
             "gutter": "1.5rem",
-            "space-xl": "2rem",
-            "space-lg": "1.5rem",
+            "space-md": "1rem",
             "margin": "2rem",
-            "space-xs": "0.25rem"
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
           },
           "fontFamily": {
-            "headline-sm": ["Plus Jakarta Sans"],
-            "display-lg": ["Plus Jakarta Sans"],
-            "label-lg": ["Inter"],
-            "display-lg-mobile": ["Plus Jakarta Sans"],
-            "headline-lg": ["Plus Jakarta Sans"],
-            "label-md": ["Inter"],
-            "body-lg": ["Inter"],
-            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
             "body-sm": ["Inter"],
-            "label-mono": ["JetBrains Mono"],
-            "body-md": ["Inter"]
+            "headline-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg-mobile": ["Inter"]
           },
           "fontSize": {
-            "headline-sm": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
-            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
             "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
-            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
             "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
-            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
           }
         }
       }
     }
   </script>
 <style>
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    .ambient-glow {
-      background: radial-gradient(circle at 50% 0%, rgba(128, 131, 255, 0.14), transparent 65%);
+    .ambient-shadow {
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
     }
   </style>
 </head>
-<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen selection:bg-primary-container/30 selection:text-on-surface">
-<!-- Sticky Top Navigation Bar -->
-<header class="sticky top-0 w-full z-50 bg-surface/75 dark:bg-surface/75 backdrop-blur-md border-b border-outline-variant/20 dark:border-outline-variant/20">
-<div class="flex justify-between items-center w-full px-4 sm:px-8 h-16 max-w-7xl mx-auto">
-<!-- Left Side: Brand & Subtitle -->
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary/40 flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-primary text-[20px]">neurology</span>
-</div>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-xs z-40 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- 1. Left Persistent Sidebar (240px) -->
+<aside class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0" id="sidebar">
 <div>
-<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface dark:text-on-surface leading-tight">Smart Resume Intelligence</h1>
-<p class="hidden sm:block font-label-mono text-label-mono text-on-surface-variant">Custom NLP + TF-IDF Cosine Similarity + Logistic Regression</p>
+<!-- Brand Logo -->
+<div class="px-6 py-5 flex items-center justify-between border-b border-outline-variant/40">
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
 </div>
-</div>
-<!-- Right Side: Status & Actions -->
-<div class="flex items-center gap-3">
-<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/10 border border-secondary/25">
-<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-<span class="font-label-mono text-label-mono text-secondary">ML Engine Ready</span>
-</div>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150 active:scale-95" id="try-sample-btn">
-          Try Sample
-        </button>
-<button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-md text-label-md font-semibold transition-all duration-150 active:scale-95" id="export-report-btn">
-<span class="material-symbols-outlined text-[16px]">download</span>
-<span>Export Report</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">SmartHire AI</span>
+</a>
+<button class="lg:hidden text-on-surface-variant hover:text-on-surface p-1 rounded-lg" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-[20px]">close</span>
 </button>
 </div>
+<!-- Navigation Items -->
+<nav class="px-3 py-5 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-fixed/60 text-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Resume Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">work_outline</span>
+<span>Job Matching</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+<span>Skill Gap</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+<span>Resume Fixer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">route</span>
+<span>30-Day Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">view_kanban</span>
+<span>Job Tracker</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Pill at Bottom -->
+<div class="p-4 border-t border-outline-variant/40">
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low border border-outline-variant/50 hover:border-outline-variant transition-colors cursor-pointer">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md shrink-0">
+            HK
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Harsh Kumar</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Pro Plan</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Mobile Top Bar -->
+<div class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/60 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-on-surface">SmartHire AI</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1" onclick="openAnalyzeModal()">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Analyze</span>
+</button>
+</div>
+<!-- Main Content Container -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-8">
+<!-- 2. Header -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Good morning, Harsh!</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Here is your career readiness snapshot.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-[18px] py-[10px] rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-all active:scale-95 shadow-sm" onclick="openAnalyzeModal()">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Analyze New Resume</span>
+</button>
 </div>
 </header>
-<!-- Main 12-Column Workspace -->
-<main class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<!-- Left Sidebar (4 cols) -->
-<aside class="lg:col-span-4 space-y-6">
-<!-- Resume & Job Input Card -->
-<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 space-y-5">
-<div class="flex items-center justify-between gap-2">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Input Source</h2>
-<div class="inline-flex p-1 rounded-lg bg-surface-container-lowest border border-outline-variant/20">
-<button class="px-3 py-1 rounded-md bg-surface-container-high text-on-surface font-label-md text-label-md transition-all" id="tab-pdf">PDF Upload</button>
-<button class="px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" id="tab-text">Paste Text</button>
-</div>
-</div>
-<!-- PDF Upload Zone -->
-<div class="border border-dashed border-outline-variant/40 hover:border-primary/50 rounded-xl p-4 bg-surface-container-lowest/60 transition-colors" id="pdf-zone">
-<div class="flex flex-col items-center text-center gap-2 py-2">
-<span class="material-symbols-outlined text-primary text-[28px]">upload_file</span>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Drag &amp; drop resume PDF or click to browse</p>
-</div>
-<!-- Uploaded PDF Pill -->
-<div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface-container border border-outline-variant/30" id="uploaded-file-pill">
-<div class="flex items-center gap-2 min-w-0">
-<span class="material-symbols-outlined text-secondary text-[18px] shrink-0">description</span>
-<span class="font-label-mono text-label-mono text-on-surface truncate">alex_rivera_ml_resume.pdf • 245 KB</span>
-</div>
-<button class="text-on-surface-variant hover:text-error transition-colors shrink-0" id="remove-file-btn" title="Remove file">
-<span class="material-symbols-outlined text-[16px]">close</span>
-</button>
-</div>
-</div>
-<!-- Paste Text Zone (Hidden by default) -->
-<div class="hidden" id="text-zone">
-<textarea class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/30 focus:border-primary-container focus:ring-1 focus:ring-primary-container text-on-surface placeholder-on-surface-variant/60 font-body-sm text-body-sm p-3" placeholder="Paste raw resume text here..." rows="4"></textarea>
-</div>
-<!-- Target Job Description -->
-<div class="space-y-2">
+<!-- 3. Top KPI Cards (5-card row) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+<!-- KPI 1: Resume Score -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col justify-between hover:border-outline-variant transition-colors">
 <div class="flex items-center justify-between">
-<label class="font-label-lg text-label-lg text-on-surface" for="jd-input">Target Job Description</label>
-<span class="font-label-mono text-label-mono text-on-surface-variant tabular-nums" id="char-counter">340 chars</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Resume Score</span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-fixed/50 text-tertiary font-label-sm text-label-sm">
+              +6 pts
+            </span>
 </div>
-<textarea class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant/30 focus:border-primary-container focus:ring-1 focus:ring-primary-container text-on-surface placeholder-on-surface-variant/60 font-body-sm text-body-sm p-3 leading-relaxed" id="jd-input" rows="5">Seeking a Senior Machine Learning Engineer with strong experience in Python, PyTorch, NLP, and deploying scalable ML pipelines on AWS and Kubernetes. Familiarity with TF-IDF, transformer architectures, Docker, and CI/CD best practices required. Experience with FastAPI and SQL databases is a strong plus.</textarea>
+<div class="mt-4 flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg text-on-surface">82</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 100</span>
 </div>
-<!-- Primary CTA -->
-<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg font-semibold transition-all duration-150 active:scale-95" id="analyze-btn">
-<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
-<span>Analyze Resume</span>
-</button>
-</section>
-<!-- Recent Analyses History Card -->
-<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Analyses</h2>
-<span class="font-label-mono text-label-mono text-on-surface-variant">3 saved</span>
+<p class="font-body-sm text-body-sm text-tertiary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span>Top 15% of applicants</span>
+</p>
 </div>
-<!-- Compact Search Filter -->
-<div class="relative">
-<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
-<input class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/30 focus:border-primary-container focus:ring-1 focus:ring-primary-container text-on-surface placeholder-on-surface-variant/60 font-body-sm text-body-sm" id="history-search" placeholder="Filter by filename or role..." type="text"/>
-</div>
-<!-- History List -->
-<div class="divide-y divide-outline-variant/15" id="history-list">
-<div class="history-item py-3 flex items-center justify-between gap-3 group">
-<div class="min-w-0">
-<p class="font-label-mono text-label-mono text-on-surface truncate">alex_rivera_ml_resume.pdf</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Machine Learning Engineer</p>
-</div>
-<div class="flex items-center gap-2 shrink-0">
-<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/15 border border-secondary/30 font-label-mono text-label-mono text-secondary tabular-nums">84%</span>
-<button class="text-on-surface-variant hover:text-error opacity-60 group-hover:opacity-100 transition-opacity" title="Delete">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-</button>
-</div>
-</div>
-<div class="history-item py-3 flex items-center justify-between gap-3 group">
-<div class="min-w-0">
-<p class="font-label-mono text-label-mono text-on-surface truncate">sarah_chen_ds_2025.pdf</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Data Scientist</p>
-</div>
-<div class="flex items-center gap-2 shrink-0">
-<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/15 border border-tertiary/30 font-label-mono text-label-mono text-tertiary tabular-nums">61%</span>
-<button class="text-on-surface-variant hover:text-error opacity-60 group-hover:opacity-100 transition-opacity" title="Delete">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-</button>
-</div>
-</div>
-<div class="history-item py-3 flex items-center justify-between gap-3 group">
-<div class="min-w-0">
-<p class="font-label-mono text-label-mono text-on-surface truncate">marcus_vance_backend.pdf</p>
-<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Backend Engineer</p>
-</div>
-<div class="flex items-center gap-2 shrink-0">
-<span class="px-2.5 py-0.5 rounded-full bg-error-container/25 border border-error/30 font-label-mono text-label-mono text-error tabular-nums">38%</span>
-<button class="text-on-surface-variant hover:text-error opacity-60 group-hover:opacity-100 transition-opacity" title="Delete">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-</button>
-</div>
-</div>
-</div>
-</section>
-</aside>
-<!-- Right Analytics Workspace (8 cols) -->
-<div class="lg:col-span-8 space-y-6">
-<!-- Hero Match Score Card (2-column split) -->
-<section class="bg-surface-container-low ambient-glow border border-outline-variant/20 rounded-xl p-6">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-<!-- Left Side: Circular SVG Gauge + 2 Metric Boxes -->
-<div class="md:col-span-5 flex flex-col items-center space-y-5 md:border-r md:border-outline-variant/20 md:pr-6">
-<div class="relative w-40 h-40 flex items-center justify-center">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
-<circle class="text-surface-container-highest/60" cx="60" cy="60" fill="none" r="52" stroke="currentColor" stroke-width="8"></circle>
-<circle class="text-secondary transition-all duration-700" cx="60" cy="60" fill="none" r="52" stroke="currentColor" stroke-dasharray="326.7" stroke-dashoffset="52.3" stroke-linecap="round" stroke-width="8"></circle>
-</svg>
-<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-<span class="font-display-lg text-display-lg text-secondary tabular-nums leading-none">84%</span>
-<span class="font-label-md text-label-md text-on-surface-variant mt-1">Overall Match</span>
-</div>
-</div>
-<span class="px-3 py-1 rounded-full bg-secondary-container/15 border border-secondary/30 font-label-mono text-label-mono text-secondary">Strong Fit</span>
-<div class="grid grid-cols-2 gap-3 w-full">
-<div class="bg-surface-container-lowest/80 border border-outline-variant/20 rounded-lg p-3 text-center">
-<p class="font-label-md text-label-md text-on-surface-variant">Cosine Sim</p>
-<p class="font-headline-sm text-headline-sm text-primary tabular-nums mt-0.5">78.4%</p>
-</div>
-<div class="bg-surface-container-lowest/80 border border-outline-variant/20 rounded-lg p-3 text-center">
-<p class="font-label-md text-label-md text-on-surface-variant">Skill Overlap</p>
-<p class="font-headline-sm text-headline-sm text-secondary tabular-nums mt-0.5">86.0%</p>
-</div>
-</div>
-</div>
-<!-- Right Side: Predicted Job Categories (Logistic Regression) -->
-<div class="md:col-span-7 space-y-5">
+<!-- KPI 2: Job Readiness (Electric Blue progress ring) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex items-center justify-between hover:border-outline-variant transition-colors">
 <div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Predicted Job Categories</h2>
-<p class="font-label-mono text-label-mono text-on-surface-variant mt-0.5">Logistic Regression Classifier Output</p>
+<span class="font-label-md text-label-md text-on-surface-variant">Job Readiness</span>
+<div class="mt-3">
+<span class="font-headline-lg text-headline-lg text-on-surface">76%</span>
 </div>
-<div class="space-y-4">
-<!-- Category 1 -->
-<div class="space-y-1.5">
-<div class="flex justify-between items-center">
-<span class="font-label-lg text-label-lg text-on-surface">Machine Learning Engineer</span>
-<span class="font-label-mono text-label-mono text-primary tabular-nums">72%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Market ready</p>
 </div>
-<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
-<div class="h-full rounded-full bg-primary-container" style="width: 72%"></div>
-</div>
-</div>
-<!-- Category 2 -->
-<div class="space-y-1.5">
-<div class="flex justify-between items-center">
-<span class="font-label-lg text-label-lg text-on-surface-variant">Data Scientist</span>
-<span class="font-label-mono text-label-mono text-secondary tabular-nums">18%</span>
-</div>
-<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
-<div class="h-full rounded-full bg-secondary" style="width: 18%"></div>
+<div class="relative w-14 h-14 shrink-0">
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 56 56">
+<circle cx="28" cy="28" fill="none" r="22" stroke="#dbe1ff" stroke-width="5"></circle>
+<circle cx="28" cy="28" fill="none" r="22" stroke="#2563eb" stroke-dasharray="138.23" stroke-dashoffset="33.17" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-label-sm text-label-sm text-primary">76%</span>
 </div>
 </div>
-<!-- Category 3 -->
-<div class="space-y-1.5">
-<div class="flex justify-between items-center">
-<span class="font-label-lg text-label-lg text-on-surface-variant">Backend Engineer</span>
-<span class="font-label-mono text-label-mono text-tertiary tabular-nums">10%</span>
+<!-- KPI 3: Skills Identified -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col justify-between hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Skills Identified</span>
+<div class="w-7 h-7 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
 </div>
-<div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
-<div class="h-full rounded-full bg-tertiary" style="width: 10%"></div>
+</div>
+<div class="mt-4">
+<span class="font-headline-lg text-headline-lg text-on-surface">18</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">14 verified technical</p>
+</div>
+<!-- KPI 4: Recommended Roles -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col justify-between hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Recommended Roles</span>
+<div class="w-7 h-7 rounded-lg bg-secondary-fixed/70 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">work</span>
+</div>
+</div>
+<div class="mt-4">
+<span class="font-headline-lg text-headline-lg text-on-surface">5</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">4 high-match (&gt;75%)</p>
+</div>
+<!-- KPI 5: Improvement Areas -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col justify-between hover:border-outline-variant transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Improvement Areas</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+</div>
+</div>
+<div class="mt-4">
+<span class="font-headline-lg text-headline-lg text-on-surface">4</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-2 flex items-center gap-1 cursor-pointer hover:underline">
+<span>View action items</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</p>
+</div>
+</section>
+<!-- 4. Main Content Grid (12-column) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left (7 cols): Recommended Job Roles -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col">
+<div class="flex items-center justify-between pb-5 border-b border-outline-variant/50">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recommended Job Roles</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Matched against your latest resume &amp; verified skill graph</p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors flex items-center gap-1" href="#">
+<span>Explore all</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="divide-y divide-outline-variant/50 mt-2">
+<!-- Role 1: React Developer -->
+<div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 -mx-3 px-3 rounded-lg transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/50 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">code</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-title-md text-title-md text-on-surface">React Developer</h3>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed/50 text-tertiary font-label-sm text-label-sm">Best Fit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Frontend • Remote / Hybrid • 14 matching skills</p>
+</div>
+</div>
+<div class="sm:w-44 shrink-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Match</span>
+<span class="font-label-lg text-label-lg text-primary">87% Match</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 87%;"></div>
+</div>
+</div>
+</div>
+<!-- Role 2: MERN Stack Developer -->
+<div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 -mx-3 px-3 rounded-lg transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/60 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">MERN Stack Developer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Full Stack • Bengaluru / Remote • 13 matching skills</p>
+</div>
+</div>
+<div class="sm:w-44 shrink-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Match</span>
+<span class="font-label-lg text-label-lg text-primary">84% Match</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+<!-- Role 3: Frontend Engineer -->
+<div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 -mx-3 px-3 rounded-lg transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/50 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">web</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Frontend Engineer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">UI Systems • Hybrid • 12 matching skills</p>
+</div>
+</div>
+<div class="sm:w-44 shrink-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Match</span>
+<span class="font-label-lg text-label-lg text-on-surface">79% Match</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container/85" style="width: 79%;"></div>
+</div>
+</div>
+</div>
+<!-- Role 4: Full Stack Developer -->
+<div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low/50 -mx-3 px-3 rounded-lg transition-colors">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Full Stack Developer</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Product Engineering • Remote • 11 matching skills</p>
+</div>
+</div>
+<div class="sm:w-44 shrink-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Match</span>
+<span class="font-label-lg text-label-lg text-on-surface">75% Match</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-primary-container/75" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right (5 cols): Career Insights & Recent Activity -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6 ambient-shadow flex flex-col justify-between space-y-6">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/50">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Career Insights &amp; Recent Activity</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+<span>AI Insights</span>
+</span>
+</div>
+<!-- Royal Purple AI Insight Chips -->
+<div class="mt-5 space-y-3">
+<div class="p-3.5 rounded-xl bg-secondary-fixed/40 border border-secondary-fixed-dim/50 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 shrink-0">bolt</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Add TypeScript &amp; Testing metrics</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Quantifying Jest coverage can boost your React Developer match from 87% to 93%.</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-secondary-fixed/40 border border-secondary-fixed-dim/50 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 shrink-0">auto_fix_high</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">ATS Keyword Density: Optimal</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Your latest resume passes 9/10 standard ATS parsers for Frontend roles.</p>
+</div>
+</div>
+</div>
+<!-- Recent Resume Scans Timeline -->
+<div class="mt-6">
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-4">Recent Resume Scans</h3>
+<div class="relative pl-5 border-l border-outline-variant space-y-5">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-primary-container ring-4 ring-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg text-on-surface">Harsh_Kumar_SDE_v4.pdf</p>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/50 px-2 py-0.5 rounded-full">82/100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Scanned today at 9:42 AM • 18 skills</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg text-on-surface">Harsh_Frontend_Resume_v3.pdf</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full">76/100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Scanned 3 days ago • 15 skills</p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<span class="absolute -left-[25px] top-1 w-2.5 h-2.5 rounded-full bg-outline-variant ring-4 ring-surface-container-lowest"></span>
+<div class="flex items-center justify-between">
+<p class="font-label-lg text-label-lg text-on-surface">Harsh_Resume_Initial.pdf</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full">68/100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Scanned Oct 12 • 12 skills</p>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<!-- Skills Gap Matrix Card -->
-<section class="bg-surface-container-low border border-outline-variant/20 rounded-xl p-6 space-y-6">
-<div class="space-y-3">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<h2 class="font-headline-sm text-headline-sm text-on-surface">Skills Gap Matrix</h2>
-<span class="font-label-mono text-label-mono text-secondary tabular-nums">12 of 15 JD Skills Matched (80%)</span>
-</div>
-<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
-<div class="h-full rounded-full bg-gradient-to-r from-secondary to-primary-container" style="width: 80%"></div>
-</div>
-</div>
-<!-- Matched Skills -->
-<div class="space-y-2.5">
-<h3 class="font-label-md text-label-md text-on-surface-variant">Matched Skills (12)</h3>
-<div class="flex flex-wrap gap-2">
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">Python</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">PyTorch</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">NLP</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">TF-IDF</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">Transformers</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">AWS</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">Docker</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">FastAPI</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">SQL</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">Scikit-Learn</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">Git</span>
-<span class="px-3 py-1 rounded-full bg-secondary-container/10 border border-secondary/25 font-label-mono text-label-mono text-secondary">MLOps</span>
-</div>
-</div>
-<!-- Missing Skills -->
-<div class="space-y-2.5">
-<h3 class="font-label-md text-label-md text-on-surface-variant">Missing Skills from Job Description (3)</h3>
-<div class="flex flex-wrap gap-2">
-<span class="px-3 py-1 rounded-full bg-error-container/20 border border-error/30 font-label-mono text-label-mono text-error">Kubernetes</span>
-<span class="px-3 py-1 rounded-full bg-error-container/20 border border-error/30 font-label-mono text-label-mono text-error">CI/CD</span>
-<span class="px-3 py-1 rounded-full bg-error-container/20 border border-error/30 font-label-mono text-label-mono text-error">Kubeflow</span>
-</div>
-</div>
-<!-- Detected Resume Sections -->
-<div class="space-y-2.5 pt-2 border-t border-outline-variant/15">
-<h3 class="font-label-md text-label-md text-on-surface-variant">Detected Resume Sections</h3>
-<div class="flex flex-wrap gap-2">
-<span class="px-3 py-1 rounded-md bg-surface-container border border-outline-variant/25 font-label-mono text-label-mono text-on-surface-variant">Experience</span>
-<span class="px-3 py-1 rounded-md bg-surface-container border border-outline-variant/25 font-label-mono text-label-mono text-on-surface-variant">Skills</span>
-<span class="px-3 py-1 rounded-md bg-surface-container border border-outline-variant/25 font-label-mono text-label-mono text-on-surface-variant">Education</span>
-<span class="px-3 py-1 rounded-md bg-surface-container border border-outline-variant/25 font-label-mono text-label-mono text-on-surface-variant">Projects</span>
-</div>
-</div>
-</section>
-<!-- Actionable Insights 3-Column Grid -->
-<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- Strengths -->
-<div class="bg-surface-container-low border border-outline-variant/20 border-t-2 border-t-secondary rounded-xl p-5 space-y-3">
-<div class="flex items-center gap-2 text-secondary">
-<span class="material-symbols-outlined text-[20px]">thumb_up</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Strengths</h3>
-</div>
-<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant list-disc list-inside">
-<li>Strong alignment in core NLP &amp; PyTorch production frameworks.</li>
-<li>Quantified model latency improvements in recent ML roles.</li>
-<li>Clear API deployment experience using FastAPI and Docker.</li>
-</ul>
-</div>
-<!-- Weaknesses -->
-<div class="bg-surface-container-low border border-outline-variant/20 border-t-2 border-t-tertiary rounded-xl p-5 space-y-3">
-<div class="flex items-center gap-2 text-tertiary">
-<span class="material-symbols-outlined text-[20px]">error</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Weaknesses</h3>
-</div>
-<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant list-disc list-inside">
-<li>Missing explicit orchestration keywords (Kubernetes, Kubeflow).</li>
-<li>Limited mention of automated CI/CD model retraining pipelines.</li>
-</ul>
-</div>
-<!-- Improvement Suggestions -->
-<div class="bg-surface-container-low border border-outline-variant/20 border-t-2 border-t-primary-container rounded-xl p-5 space-y-3">
-<div class="flex items-center gap-2 text-primary">
-<span class="material-symbols-outlined text-[20px]">lightbulb</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Improvement Suggestions</h3>
-</div>
-<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant list-disc list-inside">
-<li>Add Kubernetes cluster deployment metrics to your latest project.</li>
-<li>Highlight GitHub Actions or Jenkins CI/CD workflows in Experience.</li>
-<li>Include TF-IDF or vector search benchmarks if applicable.</li>
-</ul>
-</div>
-</section>
-</div>
-</div>
 </main>
+</div>
+<!-- Lightweight Analyze Resume Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/30 backdrop-blur-xs p-4" id="analyze-modal">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 max-w-md w-full p-6 ambient-shadow">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Analyze New Resume</h3>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" onclick="closeAnalyzeModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="py-6">
+<label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-primary text-[32px] mb-2">upload_file</span>
+<span class="font-label-lg text-label-lg text-on-surface">Drop your PDF or DOCX here</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Max file size 5MB</span>
+<input accept=".pdf,.doc,.docx" class="hidden" type="file"/>
+</label>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" onclick="closeAnalyzeModal()">Cancel</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors" onclick="closeAnalyzeModal()">Start Analysis</button>
+</div>
+</div>
+</div>
 <script>
-    // Segmented Toggle: PDF Upload vs Paste Text
-    const tabPdf = document.getElementById('tab-pdf');
-    const tabText = document.getElementById('tab-text');
-    const pdfZone = document.getElementById('pdf-zone');
-    const textZone = document.getElementById('text-zone');
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
 
-    tabPdf.addEventListener('click', () => {
-      tabPdf.classList.add('bg-surface-container-high', 'text-on-surface');
-      tabPdf.classList.remove('text-on-surface-variant');
-      tabText.classList.remove('bg-surface-container-high', 'text-on-surface');
-      tabText.classList.add('text-on-surface-variant');
-      pdfZone.classList.remove('hidden');
-      textZone.classList.add('hidden');
-    });
+    function openAnalyzeModal() {
+      const modal = document.getElementById('analyze-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-    tabText.addEventListener('click', () => {
-      tabText.classList.add('bg-surface-container-high', 'text-on-surface');
-      tabText.classList.remove('text-on-surface-variant');
-      tabPdf.classList.remove('bg-surface-container-high', 'text-on-surface');
-      tabPdf.classList.add('text-on-surface-variant');
-      textZone.classList.remove('hidden');
-      pdfZone.classList.add('hidden');
-    });
-
-    // Live Character Counter
-    const jdInput = document.getElementById('jd-input');
-    const charCounter = document.getElementById('char-counter');
-    jdInput.addEventListener('input', () => {
-      charCounter.textContent = `${jdInput.value.length} chars`;
-    });
-
-    // Remove Uploaded File Pill
-    const removeFileBtn = document.getElementById('remove-file-btn');
-    const uploadedFilePill = document.getElementById('uploaded-file-pill');
-    removeFileBtn.addEventListener('click', () => {
-      uploadedFilePill.classList.add('hidden');
-    });
-
-    // Filter Recent Analyses
-    const historySearch = document.getElementById('history-search');
-    const historyItems = document.querySelectorAll('.history-item');
-    historySearch.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase();
-      historyItems.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        item.style.display = text.includes(query) ? 'flex' : 'none';
-      });
-    });
+    function closeAnalyzeModal() {
+      const modal = document.getElementById('analyze-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
   </script>
 </body></html>

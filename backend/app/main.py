@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import init_db
-from app.routes import analyze, history
+from app.routes import analyze, applications, history, ml, model_lab, project_analyzer
 from app.services.ml_service import get_engine
 
 
@@ -37,9 +37,18 @@ app.add_middleware(
 
 app.include_router(analyze.router)
 app.include_router(history.router)
+app.include_router(model_lab.router)
+app.include_router(applications.router)
+app.include_router(ml.router)
+app.include_router(project_analyzer.router)
 
 
 @app.get("/api/health")
 def health_check() -> dict:
-    """Simple health check endpoint."""
-    return {"status": "ok", "service": "Smart Resume Intelligence"}
+    """Health check endpoint reporting active semantic ML engine."""
+    engine = get_engine()
+    return {
+        "status": "ok",
+        "service": "Smart Resume Intelligence",
+        "semantic_engine": engine.get_semantic_engine_name(),
+    }

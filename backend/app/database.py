@@ -37,6 +37,22 @@ def init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                company_name TEXT NOT NULL,
+                job_role TEXT NOT NULL,
+                applied_date TEXT NOT NULL,
+                resume_version TEXT NOT NULL,
+                match_score REAL NOT NULL DEFAULT 0,
+                status TEXT NOT NULL DEFAULT 'Applied',
+                interview_date TEXT DEFAULT '',
+                notes TEXT DEFAULT '',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
         conn.commit()
 
 
@@ -126,5 +142,69 @@ def delete_analysis(analysis_id: int) -> bool:
     """Delete an analysis record by ID. Returns True if a row was deleted."""
     with get_connection() as conn:
         cursor = conn.execute("DELETE FROM analyses WHERE id = ?", (analysis_id,))
+        conn.commit()
+        return cursor.rowcount > 0
+
+
+def list_applications() -> list[dict]:
+    """Return all tracked job applications ordered newest first."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, company_name, job_role, applied_date, resume_version,
+                   match_score, status, interview_date, notes, created_at
+            FROM applications
+            ORDER BY id DESC
+            """
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def create_application(payload: dict) -> int:
+    """Insert a new job application record and return its ID."""
+    with get_connection() as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO applications (
+                company_name, job_role, applied_date, resume_version,
+                match_score, status, interview_date, notes
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                payload["company_name"],
+                payload["job_role"],
+                payload["applied_date"],
+                payload["resume_version"],
+                float(payload.get("match_score", 0)),
+                payload.get("status", "Applied"),
+                payload.get("interview_date", ""),
+                payload.get("notes", ""),
+            ),
+        )
+        conn.commit()
+        return int(cursor.lastrowid)
+
+
+def update_application_status(app_id: int, status: str, interview_date: str | None = None) -> bool:
+    """Update application status (and optional interview date)."""
+    with get_connection() as conn:
+        if interview_date is not None:
+            cursor = conn.execute(
+                "UPDATE applications SET status = ?, interview_date = ? WHERE id = ?",
+                (status, interview_date, app_id),
+            )
+        else:
+            cursor = conn.execute(
+                "UPDATE applications SET status = ? WHERE id = ?",
+                (status, app_id),
+            )
+        conn.commit()
+        return cursor.rowcount > 0
+
+
+def delete_application(app_id: int) -> bool:
+    """Delete a job application record by ID."""
+    with get_connection() as conn:
+        cursor = conn.execute("DELETE FROM applications WHERE id = ?", (app_id,))
         conn.commit()
         return cursor.rowcount > 0

@@ -8,6 +8,7 @@ import io
 import json
 import re
 from pathlib import Path
+from docx import Document
 from pypdf import PdfReader
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -65,6 +66,22 @@ def extract_text_from_pdf(source: bytes | str | Path) -> str:
             pass
 
     return text
+
+
+def extract_text_from_docx(source: bytes | str | Path) -> str:
+    """Extract plain text from a DOCX file path or raw DOCX bytes."""
+    if isinstance(source, (str, Path)):
+        doc = Document(str(source))
+    else:
+        doc = Document(io.BytesIO(source))
+
+    parts = [p.text.strip() for p in doc.paragraphs if p.text and p.text.strip()]
+    for table in doc.tables:
+        for row in table.rows:
+            row_text = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+            if row_text:
+                parts.append(row_text)
+    return "\n".join(parts).strip()
 
 
 def extract_sections(raw_text: str) -> dict[str, str]:
@@ -192,3 +209,48 @@ def extract_education_degrees(text: str) -> list[str]:
     """Detect degree levels mentioned in a resume or job description."""
     lowered = text.lower()
     return [label for label, pattern in DEGREE_PATTERNS.items() if re.search(pattern, lowered)]
+
+
+def extract_contact_entities(text: str) -> dict[str, list[str]]:
+    """Extract emails, phone numbers, GitHub, and LinkedIn URLs from resume text."""
+    emails = sorted(set(re.findall(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", text)))
+    phones = sorted(set(re.findall(r"(?:\+?\d{1,3}[\s-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}", text)))
+    linkedin = sorted(set(re.findall(r"(?:https?://)?(?:www\.)?linkedin\.com/in/[a-zA-Z0-9_-]+", text, re.I)))
+    github = sorted(set(re.findall(r"(?:https?://)?(?:www\.)?github\.com/[a-zA-Z0-9_-]+", text, re.I)))
+    return {
+        "emails": emails[:3],
+        "phones": phones[:3],
+        "linkedin": linkedin[:2],
+        "github": github[:2],
+    }
+
+
+def extract_candidate_name(raw_text: str) -> str:
+    """Heuristically extract the candidate's name from the top lines of a resume."""
+    for line in raw_text.splitlines()[:5]:
+        cleaned = line.strip()
+        if not cleaned or "@" in cleaned or "http" in cleaned.lower():
+            continue
+        # Strip role separator like "Harsh Shukla — MERN Stack Developer"
+        cleaned = re.split(r"\s*[—–|\-:]\s*", cleaned)[0].strip()
+        words = cleaned.split()
+        if 2 <= len(words) <= 4 and all(re.match(r"^[A-Za-z.]+$", w) for w in words):
+            return cleaned
+    return ""
+
+
+def extract_certifications(sections: dict[str, str], raw_text: str) -> list[str]:
+    """Extract certification names from the certifications section or certification keywords."""
+    certs: list[str] = []
+    if "certifications" in sections:
+        for line in sections["certifications"].splitlines():
+            item = line.strip(" -•*\t")
+            if len(item) >= 4:
+                certs.append(item[:120])
+
+    if not certs:
+        pattern = r"(aws certified[^\n,]*|google [^\n,]*certificate[^\n,]*|microsoft certified[^\n,]*|oracle certified[^\n,]*)"
+        for match in re.findall(pattern, raw_text, flags=re.I):
+            certs.append(match.strip()[:120])
+
+    return certs[:6]

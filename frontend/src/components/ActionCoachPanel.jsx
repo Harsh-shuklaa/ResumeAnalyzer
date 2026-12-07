@@ -23,13 +23,15 @@ const PRIORITY_STYLES = {
   Recommended: "bg-blue-100 text-blue-700 border-blue-200",
 };
 
-export default function ActionCoachPanel({ report }) {
+export default function ActionCoachPanel({ report, onAcceptSuggestion }) {
+  const profile = report?.career_profile;
   const verdict = report?.shortlist_verdict;
   const actionPlan = report?.action_plan || [];
   const audit = report?.sentence_audit;
   const [copiedIdx, setCopiedIdx] = useState(null);
+  const [decisions, setDecisions] = useState({}); // { idx: 'accepted' | 'rejected' }
 
-  if (!verdict && actionPlan.length === 0) return null;
+  if (!verdict && actionPlan.length === 0 && !profile) return null;
 
   const handleCopy = (text, idx) => {
     if (!navigator.clipboard) return;
@@ -41,6 +43,39 @@ export default function ActionCoachPanel({ report }) {
 
   return (
     <div className="space-y-6">
+      {/* 0. Where Do I Stand? Career Profile */}
+      {profile && (
+        <div className="rounded-3xl border border-blue-200/80 bg-gradient-to-br from-white to-blue-50/40 p-6 shadow-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-3">
+            Where Do I Stand? — Your Career Profile
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="rounded-2xl bg-white border border-slate-200 p-3.5">
+              <p className="text-[11px] font-semibold text-slate-400 uppercase">Current Level</p>
+              <p className="text-sm font-bold text-slate-900 mt-0.5">{profile.current_level}</p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-3.5">
+              <p className="text-[11px] font-semibold text-slate-400 uppercase">Strongest Domain</p>
+              <p className="text-sm font-bold text-slate-900 mt-0.5 truncate">
+                {profile.strongest_domain}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-3.5">
+              <p className="text-[11px] font-semibold text-slate-400 uppercase">Best Matching Role</p>
+              <p className="text-sm font-bold text-blue-600 mt-0.5 truncate">
+                {profile.best_matching_role}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-3.5">
+              <p className="text-[11px] font-semibold text-slate-400 uppercase">Est. Role Fit</p>
+              <p className="font-mono-num text-sm font-extrabold text-emerald-600 mt-0.5">
+                {profile.estimated_job_match}% ({profile.skills_identified} skills)
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 1. Shortlist Chance Verdict + Counterfactual What-If Simulator */}
       {verdict && (
         <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
@@ -141,28 +176,59 @@ export default function ActionCoachPanel({ report }) {
 
                 {step.example_text && (
                   <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
                         <Sparkles className="w-3 h-3 text-blue-600" />
                         Ready-to-Use Example
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(step.example_text, idx)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
-                      >
-                        {copiedIdx === idx ? (
+                      <div className="flex items-center gap-2">
+                        {onAcceptSuggestion && (
                           <>
-                            <Check className="w-3 h-3 text-emerald-600" />
-                            Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3" />
-                            Copy
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDecisions((d) => ({ ...d, [idx]: "accepted" }));
+                                onAcceptSuggestion(step.example_text);
+                              }}
+                              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold border cursor-pointer ${
+                                decisions[idx] === "accepted"
+                                  ? "bg-emerald-600 text-white border-emerald-600"
+                                  : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                              }`}
+                            >
+                              {decisions[idx] === "accepted" ? "Accepted" : "Accept"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDecisions((d) => ({ ...d, [idx]: "rejected" }))}
+                              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold border cursor-pointer ${
+                                decisions[idx] === "rejected"
+                                  ? "bg-slate-600 text-white border-slate-600"
+                                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+                              }`}
+                            >
+                              {decisions[idx] === "rejected" ? "Dismissed" : "Reject"}
+                            </button>
                           </>
                         )}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(step.example_text, idx)}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
+                        >
+                          {copiedIdx === idx ? (
+                            <>
+                              <Check className="w-3 h-3 text-emerald-600" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" />
+                              Copy
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
                     <p className="text-xs text-slate-800 font-mono whitespace-pre-wrap leading-relaxed">
                       {step.example_text}

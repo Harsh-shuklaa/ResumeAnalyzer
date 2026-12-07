@@ -12,9 +12,19 @@ from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+from career_coach import (
+    build_career_profile,
+    build_career_roadmap,
+    compute_ats_breakdown,
+    generate_interview_questions,
+    recommend_job_roles,
+)
 from clean_data import clean_resume_text
 from nlp_pipeline import ensure_nltk_resources, get_resume_stopwords, preprocess_nlp
 from parser import (
+    extract_candidate_name,
+    extract_certifications,
+    extract_contact_entities,
     extract_education_degrees,
     extract_experience_years,
     extract_jd_skill_tiers,
@@ -54,9 +64,27 @@ class ResumeIntelligenceEngine:
         self.pipeline = joblib.load(model_path)
         self.vectorizer = self.pipeline.named_steps["tfidf"]
         self.lsa = joblib.load(lsa_path) if lsa_path.exists() else None
+        self._sbert = None
+        self._sbert_attempted = False
         self.taxonomy = load_skills_taxonomy()
         self.stop_words = get_resume_stopwords()
         self.lemmatizer = WordNetLemmatizer()
+
+    def _get_sbert(self):
+        """Lazy-load all-MiniLM-L6-v2 SentenceTransformer from local cache if available."""
+        if not self._sbert_attempted:
+            self._sbert_attempted = True
+            try:
+                from sentence_transformers import SentenceTransformer
+
+                self._sbert = SentenceTransformer("all-MiniLM-L6-v2", local_files_only=True)
+            except Exception:
+                self._sbert = None
+        return self._sbert
+
+    def get_semantic_engine_name(self) -> str:
+        """Return the active semantic similarity backend name."""
+        return "all-MiniLM-L6-v2" if self._get_sbert() is not None else "lsa-svd"
 
     def _preprocess(self, raw_text: str) -> str:
         """Apply the exact same cleaning + NLP steps used during model training."""
@@ -81,14 +109,25 @@ class ResumeIntelligenceEngine:
         sim = cosine_similarity(vectors[0:1], vectors[1:2])[0][0]
         return round(float(sim) * 100, 1)
 
-    def compute_semantic_similarity(self, resume_nlp: str, jd_nlp: str) -> float:
-        """Compute LSA (TruncatedSVD) topic-space Cosine Similarity (0–100%)."""
+    def compute_semantic_similarity(
+        self, resume_nlp: str, jd_nlp: str, raw_resume: str = "", raw_jd: str = ""
+    ) -> tuple[float, str]:
+        """Compute dense semantic similarity via all-MiniLM-L6-v2, falling back to LSA SVD."""
+        sbert = self._get_sbert()
+        if sbert is not None and raw_resume and raw_jd:
+            try:
+                emb = sbert.encode([raw_resume[:3000], raw_jd[:3000]], normalize_embeddings=True)
+                sim = float(emb[0] @ emb[1])
+                return round(max(0.0, sim) * 100, 1), "all-MiniLM-L6-v2"
+            except Exception:
+                pass
+
         if self.lsa is None:
-            return self.compute_cosine_similarity(resume_nlp, jd_nlp)
+            return self.compute_cosine_similarity(resume_nlp, jd_nlp), "tfidf-cosine"
         vectors = self.vectorizer.transform([resume_nlp, jd_nlp])
         topic_vecs = self.lsa.transform(vectors)
         sim = cosine_similarity(topic_vecs[0:1], topic_vecs[1:2])[0][0]
-        return round(max(0.0, float(sim)) * 100, 1)
+        return round(max(0.0, float(sim)) * 100, 1), "lsa-svd"
 
     def get_top_matching_terms(
         self, resume_nlp: str, jd_nlp: str, top_k: int = 8
@@ -337,7 +376,7 @@ class ResumeIntelligenceEngine:
             sim_resume_nlp = self._preprocess(sim_resume)
             jd_nlp = self._preprocess(raw_jd)
             sim_cos = self.compute_cosine_similarity(sim_resume_nlp, jd_nlp)
-            sim_sem = self.compute_semantic_similarity(sim_resume_nlp, jd_nlp)
+            sim_sem, _ = self.compute_semantic_similarity(sim_resume_nlp, jd_nlp)
             sim_resume_all = resume_all | set(skills_to_add)
             total_w = len(req_set) * 1.0 + len(pref_set) * 0.5
             matched_w = len(sim_resume_all & req_set) * 1.0 + len(sim_resume_all & pref_set) * 0.5
@@ -394,7 +433,9 @@ class ResumeIntelligenceEngine:
 
         predictions = self.predict_job_category(resume_nlp, top_k=3)
         cosine_score = self.compute_cosine_similarity(resume_nlp, jd_nlp)
-        semantic_score = self.compute_semantic_similarity(resume_nlp, jd_nlp)
+        semantic_score, semantic_method = self.compute_semantic_similarity(
+            resume_nlp, jd_nlp, raw_resume=raw_resume, raw_jd=raw_jd
+        )
         top_matching_keywords = self.get_top_matching_terms(resume_nlp, jd_nlp, top_k=8)
 
         # Weighted overall match: combine exact TF-IDF + LSA Semantic + Skill Overlap
@@ -446,12 +487,38 @@ class ResumeIntelligenceEngine:
             raw_resume=raw_resume,
         )
         sentence_audit = self.audit_resume_sentences(raw_resume, jd_nlp)
+        ats_breakdown = compute_ats_breakdown(
+            raw_resume=raw_resume,
+            sections=sections,
+            skill_match_pct=skill_match_pct,
+            cosine_score=cosine_score,
+            experience_met=experience_met,
+            resume_years=resume_years,
+            resume_degrees=resume_degrees,
+        )
+        job_recommendations = recommend_job_roles(resume_all, predictions)
+        career_roadmap = build_career_roadmap(missing_required, missing_preferred)
+        interview_prep = generate_interview_questions(resume_all)
+        career_profile = build_career_profile(
+            resume_years=resume_years,
+            job_recommendations=job_recommendations,
+            predicted_roles=predictions,
+            resume_skills_count=len(resume_all),
+        )
 
         return {
             "overall_match_score": overall_match,
             "cosine_similarity_score": cosine_score,
             "semantic_similarity_score": semantic_score,
+            "semantic_method": semantic_method,
             "skill_match_score": skill_match_pct,
+            "candidate_name": extract_candidate_name(raw_resume),
+            "certifications": extract_certifications(sections, raw_resume),
+            "career_profile": career_profile,
+            "ats_breakdown": ats_breakdown,
+            "job_recommendations": job_recommendations,
+            "career_roadmap": career_roadmap,
+            "interview_prep": interview_prep,
             "shortlist_verdict": shortlist_verdict,
             "action_plan": action_plan,
             "sentence_audit": sentence_audit,
@@ -470,6 +537,7 @@ class ResumeIntelligenceEngine:
                 "resume_degrees": resume_degrees,
                 "jd_degrees": jd_degrees,
             },
+            "entities": extract_contact_entities(raw_resume),
             "sections_found": list(sections.keys()),
             "insights": insights,
         }

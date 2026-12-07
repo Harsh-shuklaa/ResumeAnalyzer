@@ -21,6 +21,7 @@ from parser import (  # noqa: E402
     extract_education_degrees,
     extract_experience_years,
     extract_jd_skill_tiers,
+    extract_text_from_docx,
     extract_text_from_pdf,
 )
 from app.main import app  # noqa: E402
@@ -93,6 +94,79 @@ class TestSmartResumeIntelligence(unittest.TestCase):
         self.assertGreater(verdict["potential_score_pct"], report["overall_match_score"])
         self.assertGreater(len(report["action_plan"]), 0)
         self.assertIn("strongest_lines", report["sentence_audit"])
+
+    def test_model_lab_and_multi_jd_endpoints(self) -> None:
+        with TestClient(app) as client:
+            lab_res = client.get("/api/model-lab")
+            self.assertEqual(lab_res.status_code, 200)
+            lab = lab_res.json()
+            self.assertIn("model_comparison", lab)
+            self.assertIn("learning_curve", lab)
+            self.assertIn("role_keywords", lab)
+
+            jds = [
+                {"title": "MERN Role", "text": "Looking for React, Node.js, MongoDB, Express developer."},
+                {"title": "Java Role", "text": "Looking for Java, Spring Boot, Hibernate, Microservices developer."},
+            ]
+            multi_res = client.post(
+                "/api/analyze/multi-jd",
+                data={
+                    "resume_text": "MERN Developer skilled in React, Node.js, Express, MongoDB, Tailwind CSS.",
+                    "job_descriptions_json": __import__("json").dumps(jds),
+                },
+            )
+            self.assertEqual(multi_res.status_code, 200)
+            jobs = multi_res.json()["jobs"]
+            self.assertEqual(jobs[0]["title"], "MERN Role")
+            self.assertEqual(jobs[0]["rank"], 1)
+
+    def test_docx_and_career_coach_outputs(self) -> None:
+        from docx import Document
+
+        doc = Document()
+        doc.add_paragraph("React and Node.js Developer with MongoDB, Express, SQL, Git.")
+        buf = io.BytesIO()
+        doc.save(buf)
+        extracted = extract_text_from_docx(buf.getvalue())
+        self.assertIn("MongoDB", extracted)
+
+        report = self.engine.analyze(
+            extracted,
+            "Required: React, Node.js, MongoDB, Docker, AWS.",
+        )
+        self.assertEqual(len(report["ats_breakdown"]["parameters"]), 6)
+        self.assertGreater(len(report["job_recommendations"]), 0)
+        self.assertGreater(len(report["career_roadmap"]), 0)
+        self.assertGreater(len(report["interview_prep"]), 0)
+        self.assertIn("current_level", report["career_profile"])
+
+    def test_job_application_tracker_crud(self) -> None:
+        with TestClient(app) as client:
+            create_res = client.post(
+                "/api/applications",
+                json={
+                    "company_name": "Acme Tech",
+                    "job_role": "MERN Developer",
+                    "applied_date": "2026-12-07",
+                    "resume_version": "Resume_v2.pdf",
+                    "match_score": 84.5,
+                    "status": "Applied",
+                },
+            )
+            self.assertEqual(create_res.status_code, 200)
+            app_id = create_res.json()["id"]
+
+            patch_res = client.patch(
+                f"/api/applications/{app_id}",
+                json={"status": "Interview", "interview_date": "2026-12-15"},
+            )
+            self.assertEqual(patch_res.status_code, 200)
+
+            list_res = client.get("/api/applications")
+            self.assertTrue(any(i["id"] == app_id and i["status"] == "Interview" for i in list_res.json()["items"]))
+
+            del_res = client.delete(f"/api/applications/{app_id}")
+            self.assertEqual(del_res.status_code, 200)
 
     def test_scanned_blank_pdf_rejected_gracefully(self) -> None:
         writer = PdfWriter()

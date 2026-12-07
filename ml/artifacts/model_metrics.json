@@ -1,0 +1,998 @@
+{
+  "dataset": {
+    "unique_resumes": 181,
+    "categories_count": 27,
+    "vocab_size": 3000,
+    "lsa_topics": 100,
+    "lsa_variance_pct": 73.6
+  },
+  "model_comparison": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9006,
+      "Weighted Precision": 0.9241,
+      "Weighted Recall": 0.9006,
+      "Weighted F1": 0.8944,
+      "Macro F1": 0.8878
+    },
+    {
+      "Model": "LinearSVC (Calibrated)",
+      "Accuracy": 0.9006,
+      "Weighted Precision": 0.9169,
+      "Weighted Recall": 0.9006,
+      "Weighted F1": 0.8912,
+      "Macro F1": 0.8783
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.8122,
+      "Weighted Precision": 0.86,
+      "Weighted Recall": 0.8122,
+      "Weighted F1": 0.8101,
+      "Macro F1": 0.8061
+    },
+    {
+      "Model": "Multinomial Naive Bayes",
+      "Accuracy": 0.5249,
+      "Weighted Precision": 0.616,
+      "Weighted Recall": 0.5249,
+      "Weighted F1": 0.4771,
+      "Macro F1": 0.4267
+    }
+  ],
+  "grid_search": {
+    "best_params": {
+      "clf__C": "5.0",
+      "tfidf__min_df": "2",
+      "tfidf__ngram_range": "(1, 2)"
+    },
+    "best_weighted_f1": 0.9143
+  },
+  "learning_curve": [
+    {
+      "train_samples": 48,
+      "train_accuracy": 100.0,
+      "cv_accuracy": 40.9
+    },
+    {
+      "train_samples": 66,
+      "train_accuracy": 100.0,
+      "cv_accuracy": 53.6
+    },
+    {
+      "train_samples": 84,
+      "train_accuracy": 100.0,
+      "cv_accuracy": 68.0
+    },
+    {
+      "train_samples": 102,
+      "train_accuracy": 100.0,
+      "cv_accuracy": 80.1
+    },
+    {
+      "train_samples": 120,
+      "train_accuracy": 100.0,
+      "cv_accuracy": 92.3
+    }
+  ],
+  "role_keywords": {
+    "Advocate": [
+      {
+        "term": "advocate",
+        "weight": 2.727
+      },
+      {
+        "term": "law",
+        "weight": 2.371
+      },
+      {
+        "term": "legal",
+        "weight": 2.207
+      },
+      {
+        "term": "court",
+        "weight": 1.68
+      },
+      {
+        "term": "llb",
+        "weight": 1.596
+      },
+      {
+        "term": "llb law",
+        "weight": 0.939
+      },
+      {
+        "term": "criminal",
+        "weight": 0.904
+      },
+      {
+        "term": "district",
+        "weight": 0.822
+      }
+    ],
+    "Arts": [
+      {
+        "term": "art",
+        "weight": 3.536
+      },
+      {
+        "term": "teacher",
+        "weight": 1.134
+      },
+      {
+        "term": "drawing",
+        "weight": 1.083
+      },
+      {
+        "term": "craft",
+        "weight": 1.003
+      },
+      {
+        "term": "total",
+        "weight": 0.974
+      },
+      {
+        "term": "commerce science",
+        "weight": 0.922
+      },
+      {
+        "term": "art commerce",
+        "weight": 0.922
+      },
+      {
+        "term": "state",
+        "weight": 0.9
+      }
+    ],
+    "Automation Testing": [
+      {
+        "term": "automation",
+        "weight": 1.811
+      },
+      {
+        "term": "automation testing",
+        "weight": 1.313
+      },
+      {
+        "term": "selenium",
+        "weight": 1.227
+      },
+      {
+        "term": "test case",
+        "weight": 1.066
+      },
+      {
+        "term": "tester",
+        "weight": 1.01
+      },
+      {
+        "term": "testing",
+        "weight": 0.991
+      },
+      {
+        "term": "test",
+        "weight": 0.889
+      },
+      {
+        "term": "manual",
+        "weight": 0.878
+      }
+    ],
+    "Blockchain": [
+      {
+        "term": "blockchain",
+        "weight": 2.631
+      },
+      {
+        "term": "smart",
+        "weight": 1.495
+      },
+      {
+        "term": "ethereum",
+        "weight": 1.415
+      },
+      {
+        "term": "smart contract",
+        "weight": 1.406
+      },
+      {
+        "term": "blockchain developer",
+        "weight": 1.248
+      },
+      {
+        "term": "contract",
+        "weight": 1.018
+      },
+      {
+        "term": "wallet",
+        "weight": 0.901
+      },
+      {
+        "term": "solidity",
+        "weight": 0.888
+      }
+    ],
+    "Business Analyst": [
+      {
+        "term": "business analyst",
+        "weight": 1.845
+      },
+      {
+        "term": "analyst",
+        "weight": 1.411
+      },
+      {
+        "term": "analyst business",
+        "weight": 1.03
+      },
+      {
+        "term": "business",
+        "weight": 1.026
+      },
+      {
+        "term": "functional",
+        "weight": 0.908
+      },
+      {
+        "term": "cash",
+        "weight": 0.903
+      },
+      {
+        "term": "gathering",
+        "weight": 0.796
+      },
+      {
+        "term": "report",
+        "weight": 0.764
+      }
+    ],
+    "Civil Engineer": [
+      {
+        "term": "civil",
+        "weight": 2.771
+      },
+      {
+        "term": "civil engineer",
+        "weight": 2.13
+      },
+      {
+        "term": "site",
+        "weight": 1.567
+      },
+      {
+        "term": "construction",
+        "weight": 1.461
+      },
+      {
+        "term": "engineer",
+        "weight": 1.349
+      },
+      {
+        "term": "site engineer",
+        "weight": 1.219
+      },
+      {
+        "term": "civil engineering",
+        "weight": 1.178
+      },
+      {
+        "term": "engineer civil",
+        "weight": 1.003
+      }
+    ],
+    "Data Analyst": [
+      {
+        "term": "data analyst",
+        "weight": 2.792
+      },
+      {
+        "term": "analyst",
+        "weight": 1.974
+      },
+      {
+        "term": "tableau",
+        "weight": 1.66
+      },
+      {
+        "term": "power bi",
+        "weight": 1.411
+      },
+      {
+        "term": "data",
+        "weight": 1.272
+      },
+      {
+        "term": "python",
+        "weight": 1.251
+      },
+      {
+        "term": "panda",
+        "weight": 1.2
+      },
+      {
+        "term": "google",
+        "weight": 1.068
+      }
+    ],
+    "Data Science": [
+      {
+        "term": "data science",
+        "weight": 2.165
+      },
+      {
+        "term": "machine learning",
+        "weight": 1.665
+      },
+      {
+        "term": "learning",
+        "weight": 1.535
+      },
+      {
+        "term": "python",
+        "weight": 1.459
+      },
+      {
+        "term": "machine",
+        "weight": 1.39
+      },
+      {
+        "term": "data",
+        "weight": 1.379
+      },
+      {
+        "term": "science",
+        "weight": 1.267
+      },
+      {
+        "term": "data analysis",
+        "weight": 0.865
+      }
+    ],
+    "Database": [
+      {
+        "term": "backup",
+        "weight": 1.394
+      },
+      {
+        "term": "database administrator",
+        "weight": 1.338
+      },
+      {
+        "term": "database",
+        "weight": 1.225
+      },
+      {
+        "term": "administrator",
+        "weight": 1.18
+      },
+      {
+        "term": "installation",
+        "weight": 1.103
+      },
+      {
+        "term": "oracle",
+        "weight": 1.022
+      },
+      {
+        "term": "server",
+        "weight": 0.885
+      },
+      {
+        "term": "rman",
+        "weight": 0.791
+      }
+    ],
+    "DevOps Engineer": [
+      {
+        "term": "devops",
+        "weight": 1.685
+      },
+      {
+        "term": "devops engineer",
+        "weight": 0.808
+      },
+      {
+        "term": "javascript html",
+        "weight": 0.799
+      },
+      {
+        "term": "automation",
+        "weight": 0.759
+      },
+      {
+        "term": "aws",
+        "weight": 0.757
+      },
+      {
+        "term": "via",
+        "weight": 0.735
+      },
+      {
+        "term": "sharepoint",
+        "weight": 0.695
+      },
+      {
+        "term": "cloud",
+        "weight": 0.671
+      }
+    ],
+    "DotNet Developer": [
+      {
+        "term": "dot net",
+        "weight": 2.108
+      },
+      {
+        "term": "dot",
+        "weight": 2.07
+      },
+      {
+        "term": "net",
+        "weight": 1.752
+      },
+      {
+        "term": "dotnet",
+        "weight": 1.555
+      },
+      {
+        "term": "asp",
+        "weight": 1.541
+      },
+      {
+        "term": "csharp",
+        "weight": 1.326
+      },
+      {
+        "term": "net developer",
+        "weight": 1.32
+      },
+      {
+        "term": "asp dotnet",
+        "weight": 1.3
+      }
+    ],
+    "ETL Developer": [
+      {
+        "term": "etl",
+        "weight": 2.077
+      },
+      {
+        "term": "informatica",
+        "weight": 1.847
+      },
+      {
+        "term": "etl developer",
+        "weight": 1.562
+      },
+      {
+        "term": "mapping",
+        "weight": 1.109
+      },
+      {
+        "term": "unix",
+        "weight": 1.088
+      },
+      {
+        "term": "data warehouse",
+        "weight": 1.033
+      },
+      {
+        "term": "warehouse",
+        "weight": 0.969
+      },
+      {
+        "term": "developer etl",
+        "weight": 0.929
+      }
+    ],
+    "Electrical Engineering": [
+      {
+        "term": "electrical",
+        "weight": 2.617
+      },
+      {
+        "term": "electrical engineering",
+        "weight": 1.55
+      },
+      {
+        "term": "plant",
+        "weight": 1.162
+      },
+      {
+        "term": "power",
+        "weight": 1.036
+      },
+      {
+        "term": "power plant",
+        "weight": 0.983
+      },
+      {
+        "term": "fire",
+        "weight": 0.982
+      },
+      {
+        "term": "week",
+        "weight": 0.962
+      },
+      {
+        "term": "lt",
+        "weight": 0.949
+      }
+    ],
+    "HR": [
+      {
+        "term": "hr",
+        "weight": 4.451
+      },
+      {
+        "term": "mba",
+        "weight": 1.34
+      },
+      {
+        "term": "dbms",
+        "weight": 0.907
+      },
+      {
+        "term": "nadu",
+        "weight": 0.81
+      },
+      {
+        "term": "tamil",
+        "weight": 0.81
+      },
+      {
+        "term": "tamil nadu",
+        "weight": 0.81
+      },
+      {
+        "term": "kerala",
+        "weight": 0.786
+      },
+      {
+        "term": "finance",
+        "weight": 0.713
+      }
+    ],
+    "Hadoop": [
+      {
+        "term": "hadoop",
+        "weight": 2.246
+      },
+      {
+        "term": "hive",
+        "weight": 1.781
+      },
+      {
+        "term": "hdfs",
+        "weight": 1.547
+      },
+      {
+        "term": "sqoop",
+        "weight": 1.498
+      },
+      {
+        "term": "spark",
+        "weight": 1.275
+      },
+      {
+        "term": "cluster",
+        "weight": 1.101
+      },
+      {
+        "term": "mapreduce",
+        "weight": 1.025
+      },
+      {
+        "term": "scala",
+        "weight": 0.872
+      }
+    ],
+    "Health and fitness": [
+      {
+        "term": "fitness",
+        "weight": 2.884
+      },
+      {
+        "term": "nutrition",
+        "weight": 1.808
+      },
+      {
+        "term": "gym",
+        "weight": 1.484
+      },
+      {
+        "term": "health",
+        "weight": 1.344
+      },
+      {
+        "term": "fitness goal",
+        "weight": 0.896
+      },
+      {
+        "term": "centre",
+        "weight": 0.88
+      },
+      {
+        "term": "hotel",
+        "weight": 0.872
+      },
+      {
+        "term": "club",
+        "weight": 0.836
+      }
+    ],
+    "Java Developer": [
+      {
+        "term": "java developer",
+        "weight": 2.58
+      },
+      {
+        "term": "java",
+        "weight": 2.296
+      },
+      {
+        "term": "developer java",
+        "weight": 1.285
+      },
+      {
+        "term": "hibernate",
+        "weight": 1.225
+      },
+      {
+        "term": "jsp",
+        "weight": 1.183
+      },
+      {
+        "term": "developer",
+        "weight": 1.167
+      },
+      {
+        "term": "spring",
+        "weight": 1.136
+      },
+      {
+        "term": "j2ee",
+        "weight": 0.982
+      }
+    ],
+    "MERN Developer": [
+      {
+        "term": "react",
+        "weight": 2.421
+      },
+      {
+        "term": "react node",
+        "weight": 2.13
+      },
+      {
+        "term": "mongodb",
+        "weight": 1.926
+      },
+      {
+        "term": "express",
+        "weight": 1.882
+      },
+      {
+        "term": "node",
+        "weight": 1.675
+      },
+      {
+        "term": "mern",
+        "weight": 1.412
+      },
+      {
+        "term": "stack",
+        "weight": 1.394
+      },
+      {
+        "term": "express react",
+        "weight": 1.06
+      }
+    ],
+    "Mechanical Engineer": [
+      {
+        "term": "mechanical",
+        "weight": 2.634
+      },
+      {
+        "term": "mechanical engineering",
+        "weight": 1.936
+      },
+      {
+        "term": "design engineer",
+        "weight": 1.101
+      },
+      {
+        "term": "student association",
+        "weight": 1.052
+      },
+      {
+        "term": "engineering",
+        "weight": 1.046
+      },
+      {
+        "term": "student",
+        "weight": 0.951
+      },
+      {
+        "term": "machine",
+        "weight": 0.913
+      },
+      {
+        "term": "plastering",
+        "weight": 0.902
+      }
+    ],
+    "Network Security Engineer": [
+      {
+        "term": "firewall",
+        "weight": 1.676
+      },
+      {
+        "term": "cisco",
+        "weight": 1.578
+      },
+      {
+        "term": "network",
+        "weight": 1.39
+      },
+      {
+        "term": "network security",
+        "weight": 1.339
+      },
+      {
+        "term": "security",
+        "weight": 1.218
+      },
+      {
+        "term": "configuration",
+        "weight": 1.177
+      },
+      {
+        "term": "device",
+        "weight": 1.039
+      },
+      {
+        "term": "router",
+        "weight": 0.972
+      }
+    ],
+    "Operations Manager": [
+      {
+        "term": "operation manager",
+        "weight": 0.883
+      },
+      {
+        "term": "ensuring",
+        "weight": 0.83
+      },
+      {
+        "term": "operation",
+        "weight": 0.771
+      },
+      {
+        "term": "timely",
+        "weight": 0.72
+      },
+      {
+        "term": "manager operation",
+        "weight": 0.706
+      },
+      {
+        "term": "monitored",
+        "weight": 0.64
+      },
+      {
+        "term": "procedure",
+        "weight": 0.605
+      },
+      {
+        "term": "ge",
+        "weight": 0.605
+      }
+    ],
+    "PMO": [
+      {
+        "term": "business administration",
+        "weight": 1.118
+      },
+      {
+        "term": "pmo",
+        "weight": 1.058
+      },
+      {
+        "term": "responsible",
+        "weight": 0.861
+      },
+      {
+        "term": "stakeholder",
+        "weight": 0.839
+      },
+      {
+        "term": "documentation",
+        "weight": 0.788
+      },
+      {
+        "term": "senior management",
+        "weight": 0.761
+      },
+      {
+        "term": "transition",
+        "weight": 0.726
+      },
+      {
+        "term": "senior",
+        "weight": 0.722
+      }
+    ],
+    "Python Developer": [
+      {
+        "term": "python developer",
+        "weight": 2.831
+      },
+      {
+        "term": "python",
+        "weight": 2.403
+      },
+      {
+        "term": "django",
+        "weight": 1.334
+      },
+      {
+        "term": "developer",
+        "weight": 1.185
+      },
+      {
+        "term": "mysql",
+        "weight": 1.092
+      },
+      {
+        "term": "developer python",
+        "weight": 1.011
+      },
+      {
+        "term": "numpy",
+        "weight": 0.874
+      },
+      {
+        "term": "computer science",
+        "weight": 0.827
+      }
+    ],
+    "SAP Developer": [
+      {
+        "term": "sap",
+        "weight": 2.982
+      },
+      {
+        "term": "abap",
+        "weight": 1.473
+      },
+      {
+        "term": "bo",
+        "weight": 1.164
+      },
+      {
+        "term": "sap bo",
+        "weight": 0.924
+      },
+      {
+        "term": "hana",
+        "weight": 0.858
+      },
+      {
+        "term": "universe",
+        "weight": 0.838
+      },
+      {
+        "term": "issue",
+        "weight": 0.726
+      },
+      {
+        "term": "webi",
+        "weight": 0.694
+      }
+    ],
+    "Sales": [
+      {
+        "term": "sale manager",
+        "weight": 2.226
+      },
+      {
+        "term": "sale",
+        "weight": 2.148
+      },
+      {
+        "term": "manager",
+        "weight": 1.487
+      },
+      {
+        "term": "lead",
+        "weight": 1.263
+      },
+      {
+        "term": "manager sale",
+        "weight": 1.223
+      },
+      {
+        "term": "cricket",
+        "weight": 1.216
+      },
+      {
+        "term": "calling",
+        "weight": 1.211
+      },
+      {
+        "term": "sale marketing",
+        "weight": 1.157
+      }
+    ],
+    "Testing": [
+      {
+        "term": "testing",
+        "weight": 1.417
+      },
+      {
+        "term": "testing engineer",
+        "weight": 1.396
+      },
+      {
+        "term": "engineer",
+        "weight": 1.353
+      },
+      {
+        "term": "test",
+        "weight": 1.236
+      },
+      {
+        "term": "transformer",
+        "weight": 1.075
+      },
+      {
+        "term": "quality",
+        "weight": 0.988
+      },
+      {
+        "term": "android",
+        "weight": 0.98
+      },
+      {
+        "term": "electronics",
+        "weight": 0.877
+      }
+    ],
+    "Web Designing": [
+      {
+        "term": "web designer",
+        "weight": 2.212
+      },
+      {
+        "term": "designer",
+        "weight": 2.042
+      },
+      {
+        "term": "web",
+        "weight": 1.592
+      },
+      {
+        "term": "bootstrap",
+        "weight": 1.195
+      },
+      {
+        "term": "ui",
+        "weight": 1.175
+      },
+      {
+        "term": "cs",
+        "weight": 1.15
+      },
+      {
+        "term": "photoshop",
+        "weight": 0.995
+      },
+      {
+        "term": "website",
+        "weight": 0.875
+      }
+    ]
+  }
+}

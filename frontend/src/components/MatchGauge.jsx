@@ -112,13 +112,13 @@ export default function MatchGauge({ report }) {
         </div>
 
         {/* Sub-metric progress cards */}
-        <div className="mt-5 grid grid-cols-2 gap-3 w-full max-w-[300px]">
+        <div className="mt-5 grid grid-cols-3 gap-2.5 w-full max-w-[340px]">
           <div
             className="rounded-2xl bg-slate-50 p-3 border border-slate-200/80 space-y-1.5"
-            title="TF-IDF Cosine Similarity between resume text and job description"
+            title="Exact word alignment with the Job Description (TF-IDF Cosine Similarity)"
           >
             <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium">
-              <span>Cosine Sim</span>
+              <span>Keywords</span>
               <Info className="w-3 h-3 text-slate-400" />
             </div>
             <p className="font-mono-num text-base font-bold text-blue-600">
@@ -134,10 +134,34 @@ export default function MatchGauge({ report }) {
 
           <div
             className="rounded-2xl bg-slate-50 p-3 border border-slate-200/80 space-y-1.5"
-            title="Percentage of required JD skills detected in your resume"
+            title="Context & domain topic alignment (LSA Semantic Similarity)"
           >
             <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium">
-              <span>Skill Overlap</span>
+              <span>Topic Fit</span>
+              <Info className="w-3 h-3 text-slate-400" />
+            </div>
+            <p className="font-mono-num text-base font-bold text-indigo-600">
+              {report.semantic_similarity_score ?? report.cosine_similarity_score}%
+            </p>
+            <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-indigo-600 transition-all duration-700"
+                style={{
+                  width: `${Math.min(
+                    Math.max(Math.round(report.semantic_similarity_score ?? cosine), 4),
+                    100
+                  )}%`,
+                }}
+              />
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl bg-slate-50 p-3 border border-slate-200/80 space-y-1.5"
+            title="Percentage of required JD skills found in your resume"
+          >
+            <div className="flex items-center justify-between text-[11px] text-slate-500 font-medium">
+              <span>Skills</span>
               <Info className="w-3 h-3 text-slate-400" />
             </div>
             <p className="font-mono-num text-base font-bold text-teal-600">

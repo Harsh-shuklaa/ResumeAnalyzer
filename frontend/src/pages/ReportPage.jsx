@@ -15,7 +15,9 @@ import MatchGauge from "../components/MatchGauge";
 import SkillsBreakdown from "../components/SkillsBreakdown";
 import InsightsPanel from "../components/InsightsPanel";
 import ActionCoachPanel from "../components/ActionCoachPanel";
-import { fetchAnalysisById } from "../services/api";
+import LiveResumeEditor from "../components/LiveResumeEditor";
+import CareerPrepPanel from "../components/CareerPrepPanel";
+import { createApplication, fetchAnalysisById } from "../services/api";
 
 function ReportSkeleton() {
   return (
@@ -42,13 +44,20 @@ function ReportSkeleton() {
   );
 }
 
-export default function ReportPage({ activeReport }) {
+export default function ReportPage({
+  activeReport,
+  previousScore,
+  onReAnalyze,
+  loading: reAnalyzing,
+}) {
   const { id } = useParams();
   const [report, setReport] = useState(
     activeReport && String(activeReport.id) === String(id) ? activeReport : null
   );
   const [loading, setLoading] = useState(!report);
   const [error, setError] = useState("");
+  const [acceptedAdditions, setAcceptedAdditions] = useState("");
+  const [trackedSaved, setTrackedSaved] = useState(false);
 
   useEffect(() => {
     if (activeReport && String(activeReport.id) === String(id)) {
@@ -218,7 +227,59 @@ export default function ReportPage({ activeReport }) {
             </div>
           </div>
 
-          <ActionCoachPanel report={report} />
+          {previousScore !== null && previousScore !== undefined && (
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs sm:text-sm font-semibold text-emerald-800 flex items-center justify-between">
+              <span>
+                Score updated after your edits: {previousScore}% →{" "}
+                <strong>{report.overall_match_score}%</strong>
+              </span>
+              <span className="font-mono-num">
+                {report.overall_match_score >= previousScore
+                  ? `+${(report.overall_match_score - previousScore).toFixed(1)}%`
+                  : `${(report.overall_match_score - previousScore).toFixed(1)}%`}
+              </span>
+            </div>
+          )}
+
+          <ActionCoachPanel
+            report={report}
+            onAcceptSuggestion={(text) =>
+              setAcceptedAdditions((prev) => (prev ? `${prev}\n${text}` : text))
+            }
+          />
+          {onReAnalyze && (
+            <LiveResumeEditor
+              initialResumeText={
+                acceptedAdditions
+                  ? `${report.resume_text || ""}\n${acceptedAdditions}`.trim()
+                  : report.resume_text || ""
+              }
+              initialJobDescription={report.job_description || ""}
+              onReAnalyze={(payload) => onReAnalyze(payload, report.overall_match_score)}
+              loading={reAnalyzing}
+            />
+          )}
+          <div className="flex justify-end print:hidden">
+            <button
+              type="button"
+              disabled={trackedSaved}
+              onClick={async () => {
+                await createApplication({
+                  company_name: "Target Company",
+                  job_role: topRole,
+                  applied_date: new Date().toISOString().slice(0, 10),
+                  resume_version: report.filename || "Resume.pdf",
+                  match_score: report.overall_match_score || 0,
+                  status: "Applied",
+                });
+                setTrackedSaved(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-60 cursor-pointer"
+            >
+              <Briefcase className="w-3.5 h-3.5" />
+              {trackedSaved ? "Saved to Job Tracker!" : "Save to Job Tracker"}
+            </button>
+          </div>
           <MatchGauge report={report} />
 
           {report.eligibility && (
@@ -271,6 +332,7 @@ export default function ReportPage({ activeReport }) {
           )}
 
           <SkillsBreakdown report={report} />
+          <CareerPrepPanel report={report} />
           <InsightsPanel insights={report.insights} />
         </div>
       ) : null}

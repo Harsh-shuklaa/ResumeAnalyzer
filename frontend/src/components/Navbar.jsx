@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { BrainCircuit } from "lucide-react";
+import { BrainCircuit, Menu, X } from "lucide-react";
 
 export default function Navbar({ backendReady, historyCount }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const linkClass = ({ isActive }) =>
     `text-sm font-medium transition ${
       isActive ? "text-blue-600 font-semibold" : "text-slate-600 hover:text-slate-900"
@@ -29,6 +31,15 @@ export default function Navbar({ backendReady, historyCount }) {
           <NavLink to="/batch" className={linkClass}>
             Batch Ranker
           </NavLink>
+          <NavLink to="/best-job" className={linkClass}>
+            Best Job
+          </NavLink>
+          <NavLink to="/model-lab" className={linkClass}>
+            ML Lab
+          </NavLink>
+          <NavLink to="/tracker" className={linkClass}>
+            Job Tracker
+          </NavLink>
           <NavLink to="/history" className={linkClass}>
             Saved Reports{historyCount > 0 ? ` (${historyCount})` : ""}
           </NavLink>
@@ -55,12 +66,46 @@ export default function Navbar({ backendReady, historyCount }) {
 
           <Link
             to="/analyze"
-            className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition"
+            className="hidden sm:inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition"
           >
             Check Resume
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
+            aria-label="Toggle navigation"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <nav className="md:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-2.5">
+          {[
+            { to: "/", label: "Home" },
+            { to: "/analyze", label: "Resume Checker" },
+            { to: "/batch", label: "Batch Ranker" },
+            { to: "/best-job", label: "Best Job" },
+            { to: "/model-lab", label: "ML Lab" },
+            { to: "/tracker", label: "Job Tracker" },
+            { to: "/history", label: `Saved Reports${historyCount > 0 ? ` (${historyCount})` : ""}` },
+            { to: "/how-it-works", label: "How It Works" },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              onClick={() => setMobileOpen(false)}
+              className={linkClass}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
 
       <div className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around text-xs bg-white">
         <NavLink to="/" end className={linkClass}>

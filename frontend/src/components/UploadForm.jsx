@@ -8,6 +8,21 @@ function formatBytes(bytes) {
   return kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`;
 }
 
+const JD_PRESETS = [
+  {
+    label: "+ MERN Stack JD",
+    text: "Hiring a MERN Stack Developer with 2+ years experience in React, Node.js, Express.js, MongoDB, Tailwind CSS, and REST APIs. Nice to have: Docker, AWS, Git.",
+  },
+  {
+    label: "+ Data Analyst JD",
+    text: "Seeking a Data Analyst proficient in SQL, Python (Pandas, NumPy), Excel, Power BI, and Tableau. Nice to have: A/B testing and statistical modeling.",
+  },
+  {
+    label: "+ Python ML JD",
+    text: "Looking for a Python Machine Learning Engineer skilled in Python, Scikit-learn, NLP, FastAPI, SQL, and Docker. Preferred: PyTorch, AWS, Kubernetes.",
+  },
+];
+
 export default function UploadForm({ onAnalyze, loading, sampleData }) {
   const [mode, setMode] = useState("pdf"); // 'pdf' | 'text'
   const [resumeFile, setResumeFile] = useState(null);
@@ -36,7 +51,12 @@ export default function UploadForm({ onAnalyze, loading, sampleData }) {
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
-    if (file && (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"))) {
+    if (
+      file &&
+      (file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf") ||
+        file.name.toLowerCase().endsWith(".docx"))
+    ) {
       setResumeFile(file);
     }
   };
@@ -108,14 +128,14 @@ export default function UploadForm({ onAnalyze, loading, sampleData }) {
               <FileUp className="w-6 h-6" />
             </div>
             <span className="text-sm font-semibold text-slate-800 text-center">
-              Drag &amp; drop your PDF resume here, or click to browse
+              Drag &amp; drop your PDF or DOCX resume here, or click to browse
             </span>
             <span className="text-xs text-slate-500 mt-1">
-              PDF format only • Instant local keyword &amp; section extraction
+              PDF &amp; DOCX supported • Instant local keyword &amp; section extraction
             </span>
             <input
               type="file"
-              accept=".pdf,application/pdf"
+              accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               className="hidden"
               onChange={(e) => setResumeFile(e.target.files?.[0] || null)}
             />
@@ -169,17 +189,29 @@ export default function UploadForm({ onAnalyze, loading, sampleData }) {
       )}
 
       <div>
-        <div className="flex items-center justify-between mb-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
           <label className="block text-xs font-semibold text-slate-700">
             Target Job Description
           </label>
-          <span
-            className={`font-mono-num text-[11px] ${
-              jdLength >= 20 ? "text-blue-600 font-medium" : "text-slate-400"
-            }`}
-          >
-            {jdLength} chars (min 20)
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {JD_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setJobDescription(preset.text)}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:border-blue-400 hover:text-blue-600 transition cursor-pointer"
+              >
+                {preset.label}
+              </button>
+            ))}
+            <span
+              className={`font-mono-num text-[11px] ml-1 ${
+                jdLength >= 20 ? "text-blue-600 font-medium" : "text-slate-400"
+              }`}
+            >
+              {jdLength} chars
+            </span>
+          </div>
         </div>
         <textarea
           rows={6}

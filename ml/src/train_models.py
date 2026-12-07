@@ -1,18 +1,21 @@
 """
-Phase 6: Model Training, Comparison & Evaluation
-Trains Multinomial Naive Bayes, Logistic Regression, and Random Forest
-using Stratified 3-Fold Cross-Validation inside a Scikit-learn Pipeline
-(preventing TF-IDF data leakage), compares Precision/Recall/F1, plots
-results, and saves the best model pipeline to ml/artifacts/.
+Phase 6 & Advanced ML Lab:
+Trains and compares Multinomial Naive Bayes, Random Forest, Calibrated LinearSVC,
+and Logistic Regression using Stratified 3-Fold CV, runs GridSearchCV for
+hyperparameter tuning, computes Learning Curves, and exports structured metrics
+to ml/artifacts/model_metrics.json for the ML Model Lab UI.
 """
 
+import json
 from pathlib import Path
 import joblib
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import seaborn as sns
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.decomposition import TruncatedSVD
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -23,23 +26,28 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict, learning_curve
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
+from sklearn.svm import LinearSVC
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 NLP_CSV = BASE_DIR / "data" / "processed" / "nlp_resumes.csv"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 MODEL_PATH = ARTIFACTS_DIR / "resume_classifier.joblib"
 LSA_PATH = ARTIFACTS_DIR / "lsa_svd.joblib"
+METRICS_JSON_PATH = ARTIFACTS_DIR / "model_metrics.json"
 
 
 def build_models() -> dict[str, object]:
-    """Define the three classification algorithms to compare."""
+    """Define the four classification algorithms to benchmark."""
     return {
         "Multinomial Naive Bayes": MultinomialNB(alpha=0.5),
         "Logistic Regression": LogisticRegression(
             max_iter=1000, C=5.0, class_weight="balanced", random_state=42
+        ),
+        "LinearSVC (Calibrated)": CalibratedClassifierCV(
+            LinearSVC(C=1.0, class_weight="balanced", random_state=42), cv=2
         ),
         "Random Forest": RandomForestClassifier(
             n_estimators=200, class_weight="balanced", random_state=42, n_jobs=-1
@@ -53,7 +61,6 @@ def evaluate_models() -> None:
     X = df["nlp_resume"]
     y = df["Category"]
 
-    # 3-fold stratified CV because the smallest class (PMO) has 3 unique resumes
     cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
     models = build_models()
     results = []
@@ -61,7 +68,6 @@ def evaluate_models() -> None:
 
     print("=== MODEL COMPARISON (3-Fold Stratified Cross-Validation) ===\n")
     for name, clf in models.items():
-        # Pipeline fits TF-IDF only on each training fold -> zero data leakage
         pipeline = Pipeline([
             ("tfidf", TfidfVectorizer(ngram_range=(1, 2), max_features=3000, sublinear_tf=True)),
             ("clf", clf),
@@ -70,23 +76,17 @@ def evaluate_models() -> None:
         y_pred = cross_val_predict(pipeline, X, y, cv=cv)
         oof_predictions[name] = y_pred
 
-        acc = accuracy_score(y, y_pred)
-        prec = precision_score(y, y_pred, average="weighted", zero_division=0)
-        rec = recall_score(y, y_pred, average="weighted", zero_division=0)
-        f1_w = f1_score(y, y_pred, average="weighted", zero_division=0)
-        f1_m = f1_score(y, y_pred, average="macro", zero_division=0)
-
         results.append({
             "Model": name,
-            "Accuracy": acc,
-            "Weighted Precision": prec,
-            "Weighted Recall": rec,
-            "Weighted F1": f1_w,
-            "Macro F1": f1_m,
+            "Accuracy": round(float(accuracy_score(y, y_pred)), 4),
+            "Weighted Precision": round(float(precision_score(y, y_pred, average="weighted", zero_division=0)), 4),
+            "Weighted Recall": round(float(recall_score(y, y_pred, average="weighted", zero_division=0)), 4),
+            "Weighted F1": round(float(f1_score(y, y_pred, average="weighted", zero_division=0)), 4),
+            "Macro F1": round(float(f1_score(y, y_pred, average="macro", zero_division=0)), 4),
         })
 
     results_df = pd.DataFrame(results).sort_values(by="Weighted F1", ascending=False)
-    print(results_df.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+    print(results_df.to_string(index=False))
 
     # Plot comparison bar chart
     melted = results_df.melt(
@@ -95,7 +95,7 @@ def evaluate_models() -> None:
         var_name="Metric",
         value_name="Score",
     )
-    plt.figure(figsize=(9, 5))
+    plt.figure(figsize=(10, 5))
     sns.barplot(data=melted, x="Model", y="Score", hue="Metric", palette="Set2")
     plt.ylim(0, 1.05)
     plt.title("Model Performance Comparison (3-Fold Stratified CV)")
@@ -103,14 +103,56 @@ def evaluate_models() -> None:
     plt.savefig(ARTIFACTS_DIR / "model_comparison.png", dpi=150)
     plt.close()
 
-    # Select winning model by Weighted F1
+    # GridSearchCV Hyperparameter Tuning on Logistic Regression
+    print("\n=== RUNNING GridSearchCV (Logistic Regression + TF-IDF) ===")
+    tune_pipe = Pipeline([
+        ("tfidf", TfidfVectorizer(max_features=3000, sublinear_tf=True)),
+        ("clf", LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42)),
+    ])
+    param_grid = {
+        "tfidf__ngram_range": [(1, 1), (1, 2)],
+        "tfidf__min_df": [1, 2],
+        "clf__C": [1.0, 5.0, 10.0],
+    }
+    grid = GridSearchCV(tune_pipe, param_grid, cv=cv, scoring="f1_weighted", n_jobs=-1)
+    grid.fit(X, y)
+    print(f"Best GridSearch Params: {grid.best_params_}")
+    print(f"Best Tuned Weighted F1: {grid.best_score_:.4f}")
+
+    final_pipeline = grid.best_estimator_
+    joblib.dump(final_pipeline, MODEL_PATH)
+    print(f"Saved tuned final pipeline to: {MODEL_PATH}")
+
+    # Learning Curve (Train vs. CV accuracy across dataset sizes)
+    train_sizes, train_scores, val_scores = learning_curve(
+        final_pipeline,
+        X,
+        y,
+        cv=cv,
+        train_sizes=np.linspace(0.4, 1.0, 5),
+        scoring="accuracy",
+        n_jobs=-1,
+    )
+    lc_data = [
+        {
+            "train_samples": int(sz),
+            "train_accuracy": round(float(tr.mean()) * 100, 1),
+            "cv_accuracy": round(float(va.mean()) * 100, 1),
+        }
+        for sz, tr, va in zip(train_sizes, train_scores, val_scores)
+    ]
+
+    # Fit LSA (TruncatedSVD) on the tuned TF-IDF matrix
+    tfidf_matrix = final_pipeline.named_steps["tfidf"].transform(X)
+    lsa = TruncatedSVD(n_components=100, random_state=42)
+    lsa.fit(tfidf_matrix)
+    joblib.dump(lsa, LSA_PATH)
+    explained = round(float(lsa.explained_variance_ratio_.sum()) * 100, 1)
+    print(f"Saved LSA (TruncatedSVD, 100 topics, {explained}% variance) to: {LSA_PATH}")
+
+    # Confusion Matrix for best model
     best_model_name = results_df.iloc[0]["Model"]
     best_y_pred = oof_predictions[best_model_name]
-    print(f"\n=== WINNING MODEL: {best_model_name} ===")
-    print("\nClassification Report (Out-of-Fold Predictions):")
-    print(classification_report(y, best_y_pred, zero_division=0))
-
-    # Plot Confusion Matrix for the winning model
     labels = sorted(y.unique())
     cm = confusion_matrix(y, best_y_pred, labels=labels)
     plt.figure(figsize=(12, 10))
@@ -124,36 +166,39 @@ def evaluate_models() -> None:
     plt.savefig(ARTIFACTS_DIR / "confusion_matrix.png", dpi=150)
     plt.close()
 
-    # Train final winning pipeline on 100% of the deduplicated dataset & save
-    final_pipeline = Pipeline([
-        ("tfidf", TfidfVectorizer(ngram_range=(1, 2), max_features=3000, sublinear_tf=True)),
-        ("clf", models[best_model_name]),
-    ])
-    final_pipeline.fit(X, y)
-    joblib.dump(final_pipeline, MODEL_PATH)
-    print(f"Saved final trained pipeline to: {MODEL_PATH}")
+    # Extract top 8 learned TF-IDF keywords per role from tuned Logistic Regression
+    vec = final_pipeline.named_steps["tfidf"]
+    clf = final_pipeline.named_steps["clf"]
+    feature_names = np.array(vec.get_feature_names_out())
+    role_keywords = {}
+    for idx, role in enumerate(clf.classes_):
+        weights = clf.coef_[idx]
+        top_idx = weights.argsort()[::-1][:8]
+        role_keywords[str(role)] = [
+            {"term": str(feature_names[i]), "weight": round(float(weights[i]), 3)}
+            for i in top_idx
+        ]
 
-    # Fit LSA (TruncatedSVD) on the TF-IDF matrix for semantic topic similarity
-    tfidf_matrix = final_pipeline.named_steps["tfidf"].transform(X)
-    lsa = TruncatedSVD(n_components=100, random_state=42)
-    lsa.fit(tfidf_matrix)
-    joblib.dump(lsa, LSA_PATH)
-    explained = lsa.explained_variance_ratio_.sum() * 100
-    print(f"Saved LSA (TruncatedSVD, 100 topics, {explained:.1f}% variance) to: {LSA_PATH}\n")
-
-    # Quick sanity-check predictions on unseen sample snippets
-    test_samples = [
-        "python pandas scikit learn machine learning deep learning tensorflow nlp data analysis sql",
-        "java spring boot hibernate microservices rest api maven mysql docker",
-        "react javascript html css node express mongodb frontend web design ui ux",
-    ]
-    print("=== SAMPLE PREDICTIONS ON UNSEEN TEXT ===")
-    for sample in test_samples:
-        probs = final_pipeline.predict_proba([sample])[0]
-        top3_idx = probs.argsort()[::-1][:3]
-        top3 = [(final_pipeline.classes_[i], round(float(probs[i]), 3)) for i in top3_idx]
-        print(f"Text: '{sample[:65]}...'")
-        print(f"  Top 3 predictions: {top3}")
+    # Export structured metrics JSON for the ML Model Lab UI
+    metrics_payload = {
+        "dataset": {
+            "unique_resumes": int(len(df)),
+            "categories_count": int(y.nunique()),
+            "vocab_size": int(len(feature_names)),
+            "lsa_topics": 100,
+            "lsa_variance_pct": explained,
+        },
+        "model_comparison": results_df.to_dict(orient="records"),
+        "grid_search": {
+            "best_params": {k: str(v) for k, v in grid.best_params_.items()},
+            "best_weighted_f1": round(float(grid.best_score_), 4),
+        },
+        "learning_curve": lc_data,
+        "role_keywords": role_keywords,
+    }
+    with open(METRICS_JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(metrics_payload, f, indent=2)
+    print(f"Saved ML Model Lab metrics JSON to: {METRICS_JSON_PATH}")
 
 
 if __name__ == "__main__":
