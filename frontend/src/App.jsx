@@ -9,6 +9,13 @@ import JobMatchingPage from "./pages/JobMatchingPage";
 import SkillGapPage from "./pages/SkillGapPage";
 import ResumeImprovementPage from "./pages/ResumeImprovementPage";
 import RoadmapPage from "./pages/RoadmapPage";
+import TopicLearningPage from "./pages/TopicLearningPage";
+import AdminCurriculumPage from "./pages/AdminCurriculumPage";
+import AdminSubjectLibraryPage from "./pages/AdminSubjectLibraryPage";
+import ProgrammingLanguagesPage from "./pages/ProgrammingLanguagesPage";
+import LanguageDetailPage from "./pages/LanguageDetailPage";
+import EcosystemTechPage from "./pages/EcosystemTechPage";
+import DailyPlanPage from "./pages/DailyPlanPage";
 import CareerSetupPage from "./pages/CareerSetupPage";
 import InterviewPage from "./pages/InterviewPage";
 import ProjectAnalyzerDashboard from "./pages/projectAnalyzer/ProjectAnalyzerDashboard";
@@ -220,6 +227,13 @@ export default function App() {
         path="/roadmap"
         element={withShell(<RoadmapPage activeReport={activeReport} />)}
       />
+      <Route path="/roadmap/topic/:slug" element={withShell(<TopicLearningPage />)} />
+      <Route path="/roadmap/daily" element={withShell(<DailyPlanPage />)} />
+      <Route path="/admin/curriculum" element={withShell(<AdminCurriculumPage />)} />
+      <Route path="/admin/subjects" element={withShell(<AdminSubjectLibraryPage />)} />
+      <Route path="/languages" element={withShell(<ProgrammingLanguagesPage />)} />
+      <Route path="/languages/:slug" element={withShell(<LanguageDetailPage />)} />
+      <Route path="/languages/:slug/ecosystem/:techSlug" element={withShell(<EcosystemTechPage />)} />
       <Route path="/career-setup" element={withShell(<CareerSetupPage />)} />
       <Route path="/interview" element={withShell(<InterviewPage />)} />
       <Route path="/projects" element={withShell(<ProjectAnalyzerDashboard />)} />

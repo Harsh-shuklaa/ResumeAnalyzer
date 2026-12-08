@@ -43,6 +43,12 @@ const careerProfileSchema = new mongoose.Schema(
         default: ["Mon", "Tue", "Wed", "Thu", "Fri"],
       },
       targetMonths: { type: Number, default: 3, min: 1, max: 24 },
+      targetDays: { type: Number, default: 90, min: 7, max: 365 },
+      preferredLanguage: {
+        type: String,
+        enum: ["Java", "Python", "JavaScript", "C++", ""],
+        default: "Java",
+      },
       learningStyle: {
         type: String,
         enum: ["Hands-on Projects", "Video & Guided", "Reading & Docs", "Mixed", ""],
@@ -53,6 +59,12 @@ const careerProfileSchema = new mongoose.Schema(
         enum: ["Beginner-Friendly", "Balanced", "Challenging", ""],
         default: "Balanced",
       },
+    },
+    careerPreferences: {
+      targetIndustry: { type: String, default: "Product Tech" },
+      targetCompanies: { type: [String], default: [] },
+      preferredStack: { type: [String], default: [] },
+      careerObjectives: { type: String, default: "" },
     },
     additionalInfo: {
       existingProjects: { type: [String], default: [] },

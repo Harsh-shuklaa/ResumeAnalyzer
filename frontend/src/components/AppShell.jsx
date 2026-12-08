@@ -18,6 +18,8 @@ import {
   Bell,
   Menu,
   X,
+  BookOpen,
+  Code2,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -28,6 +30,7 @@ const NAV_ITEMS = [
   { to: "/skill-gap", label: "Skill Gap Analysis", icon: BarChart2 },
   { to: "/resume-improvement", label: "Resume Improvement", icon: Sparkles },
   { to: "/roadmap", label: "Career Roadmap", icon: Map },
+  { to: "/languages", label: "Languages", icon: Code2 },
   { to: "/interview", label: "AI Interview", icon: MessageSquareCode },
   { to: "/projects", label: "Project Analyzer", icon: FolderGit2 },
   { to: "/assessments", label: "Readiness Test", icon: ClipboardCheck },
@@ -99,6 +102,16 @@ export default function AppShell({
 
       {/* Bottom Settings / Logout */}
       <div className="px-3 py-4 border-t border-white/10 space-y-1">
+        {user?.role === "admin" && (
+          <NavLink
+            to="/admin/subjects"
+            onClick={() => setMobileOpen(false)}
+            className={navLinkClass}
+          >
+            <BookOpen className="w-4 h-4 shrink-0 text-[#D4A853]" />
+            <span>Subject Library</span>
+          </NavLink>
+        )}
         <NavLink
           to="/model-lab"
           onClick={() => setMobileOpen(false)}

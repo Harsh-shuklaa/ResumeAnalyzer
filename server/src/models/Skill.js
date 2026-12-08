@@ -15,6 +15,16 @@ const skillSchema = new mongoose.Schema(
       enum: ["Not Started", "Beginner", "Intermediate", "Advanced", "Job Ready"],
       default: "Not Started",
     },
+    verifiedLevel: {
+      type: String,
+      enum: ["Unverified", "Beginner", "Intermediate", "Advanced", "Job Ready"],
+      default: "Unverified",
+    },
+    demonstratedLevel: {
+      type: String,
+      enum: ["Unverified", "Beginner", "Intermediate", "Advanced", "Job Ready"],
+      default: "Unverified",
+    },
     targetLevel: {
       type: String,
       enum: ["Beginner", "Intermediate", "Advanced", "Job Ready"],

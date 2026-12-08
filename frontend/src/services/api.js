@@ -264,6 +264,205 @@ export async function fetchRoadmapHistory() {
   return data;
 }
 
+export async function fetchCurriculumTopic(slug) {
+  const { data } = await nodeApi.get(`/career/curriculum/topics/${slug}`);
+  return data;
+}
+
+export async function saveTopicNotes(slug, payload) {
+  const { data } = await nodeApi.put(`/career/curriculum/topics/${slug}/notes`, payload);
+  return data;
+}
+
+export async function submitTopicAssessment(slug, answers) {
+  const { data } = await nodeApi.post(`/career/curriculum/topics/${slug}/assess`, { answers });
+  return data;
+}
+
+export async function previewJdRoadmap(jobDescription) {
+  const { data } = await nodeApi.post("/career/roadmap/jd-preview", { jobDescription });
+  return data;
+}
+
+export async function applyJdRoadmap(approvedModules) {
+  const { data } = await nodeApi.post("/career/roadmap/jd-apply", { approvedModules });
+  return data;
+}
+
+export async function fetchTodayLearning(budgetMinutes) {
+  const params = budgetMinutes ? { budgetMinutes } : undefined;
+  const { data } = await nodeApi.get("/career/learning/today", { params });
+  return data;
+}
+
+export async function recoverLearningSchedule(mode, dailyHours) {
+  const { data } = await nodeApi.post("/career/learning/recover", { mode, dailyHours });
+  return data;
+}
+
+export async function completeTopicRevision(slug, performanceOk = true) {
+  const { data } = await nodeApi.post(`/career/revision/${slug}/complete`, { performanceOk });
+  return data;
+}
+
+export async function askCareerMentor({ topicSlug, question, mode }) {
+  const { data } = await nodeApi.post("/career/mentor/ask", { topicSlug, question, mode });
+  return data;
+}
+
+// ---- Phase 7: Admin Curriculum Management ----
+export async function fetchAdminCurriculum() {
+  const { data } = await nodeApi.get("/admin/curriculum");
+  return data;
+}
+
+export async function saveAdminTopic(payload) {
+  const { data } = await nodeApi.post("/admin/curriculum/topics", payload);
+  return data;
+}
+
+export async function toggleAdminTopicPublish(slug) {
+  const { data } = await nodeApi.patch(`/admin/curriculum/topics/${slug}/publish`);
+  return data;
+}
+
+export async function saveAdminProblem(payload) {
+  const { data } = await nodeApi.post("/admin/curriculum/problems", payload);
+  return data;
+}
+
+// ---- Master Subject Library ----
+export async function fetchSubjectOverview() {
+  const { data } = await nodeApi.get("/subjects/admin/overview");
+  return data;
+}
+
+export async function fetchSubjects(params) {
+  const { data } = await nodeApi.get("/subjects", { params });
+  return data;
+}
+
+export async function createSubject(payload) {
+  const { data } = await nodeApi.post("/subjects", payload);
+  return data;
+}
+
+export async function updateSubject(id, payload) {
+  const { data } = await nodeApi.put(`/subjects/${id}`, payload);
+  return data;
+}
+
+export async function deleteSubject(id) {
+  const { data } = await nodeApi.delete(`/subjects/${id}`);
+  return data;
+}
+
+export async function fetchSubjectCurriculum(subjectId) {
+  const { data } = await nodeApi.get(`/subjects/${subjectId}/curriculum`);
+  return data;
+}
+
+export async function createCurriculumPhase(payload) {
+  const { data } = await nodeApi.post("/curriculum/phases", payload);
+  return data;
+}
+
+export async function createCurriculumModule(payload) {
+  const { data } = await nodeApi.post("/curriculum/modules", payload);
+  return data;
+}
+
+export async function createCurriculumTopic(payload) {
+  const { data } = await nodeApi.post("/curriculum/topics", payload);
+  return data;
+}
+
+export async function updateCurriculumTopic(id, payload) {
+  const { data } = await nodeApi.put(`/curriculum/topics/${id}`, payload);
+  return data;
+}
+
+export async function deleteCurriculumTopic(id) {
+  const { data } = await nodeApi.delete(`/curriculum/topics/${id}`);
+  return data;
+}
+
+export async function createLesson(payload) {
+  const { data } = await nodeApi.post("/lessons", payload);
+  return data;
+}
+
+export async function updateLesson(id, payload) {
+  const { data } = await nodeApi.put(`/lessons/${id}`, payload);
+  return data;
+}
+
+export async function createQuestion(payload) {
+  const { data } = await nodeApi.post("/questions", payload);
+  return data;
+}
+
+export async function createResource(payload) {
+  const { data } = await nodeApi.post("/resources", payload);
+  return data;
+}
+
+export async function updateResource(id, payload) {
+  const { data } = await nodeApi.put(`/resources/${id}`, payload);
+  return data;
+}
+
+export async function submitCurriculumReview(subjectId, notes) {
+  const { data } = await nodeApi.post(`/curriculum/${subjectId}/submit-review`, { notes });
+  return data;
+}
+
+export async function verifyCurriculum(subjectId, notes) {
+  const { data } = await nodeApi.post(`/curriculum/${subjectId}/verify`, { notes });
+  return data;
+}
+
+export async function publishCurriculum(subjectId, releaseNotes) {
+  const { data } = await nodeApi.post(`/curriculum/${subjectId}/publish`, { releaseNotes });
+  return data;
+}
+
+export async function archiveCurriculum(subjectId, notes) {
+  const { data } = await nodeApi.post(`/curriculum/${subjectId}/archive`, { notes });
+  return data;
+}
+
+// ---- Programming Language Learning Module ----
+export async function fetchProgrammingLanguages(params = {}) {
+  const { data } = await nodeApi.get("/languages", { params });
+  return data;
+}
+
+export async function fetchProgrammingLanguageDetail(slug) {
+  const { data } = await nodeApi.get(`/languages/${slug}`);
+  return data;
+}
+
+export async function fetchLanguageTopicDetail(slug, topicSlug) {
+  const { data } = await nodeApi.get(`/languages/${slug}/topics/${topicSlug}`);
+  return data;
+}
+
+export async function fetchLanguageEcosystem(slug, params = {}) {
+  const { data } = await nodeApi.get(`/languages/${slug}/ecosystem`, { params });
+  return data;
+}
+
+export async function fetchEcosystemTechDetail(slug, techSlug) {
+  const { data } = await nodeApi.get(`/languages/${slug}/ecosystem/${techSlug}`);
+  return data;
+}
+
+export async function generateAdminAiLessonDraft(payload) {
+  const { data } = await nodeApi.post("/subjects/admin/ai-draft-lesson", payload);
+  return data;
+}
+
 // ---- Step 5: Career DNA & Reality Check ----
 export async function fetchCareerDna() {
   const { data } = await nodeApi.get("/dna");

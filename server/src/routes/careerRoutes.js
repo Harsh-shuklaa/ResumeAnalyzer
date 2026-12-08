@@ -10,11 +10,22 @@ import {
   updateRoadmapProgress,
 } from "../controllers/careerController.js";
 import {
+  applyJdRoadmapHandler,
+  askAiMentorHandler,
+  completeRevisionHandler,
   generateRoadmapHandler,
+  getCareerAnalyticsHandler,
   getCareerProfile,
+  getCurriculumTopicHandler,
   getRoadmapDashboard,
   getRoadmapHistory,
+  getTodayLearningHandler,
+  getTopicMasteryHandler,
+  previewJdRoadmapHandler,
+  recoverScheduleHandler,
   saveCareerProfile,
+  saveTopicNoteHandler,
+  submitTopicAssessmentHandler,
   toggleLearningTask,
   updateModuleStatus,
 } from "../controllers/careerRoadmapController.js";
@@ -36,6 +47,17 @@ router.post("/roadmap/generate", generateRoadmapHandler);
 router.patch("/modules/:moduleId/status", updateModuleStatus);
 router.patch("/tasks/:taskId/toggle", toggleLearningTask);
 router.get("/roadmap/history", getRoadmapHistory);
+router.post("/roadmap/jd-preview", previewJdRoadmapHandler);
+router.post("/roadmap/jd-apply", applyJdRoadmapHandler);
+router.get("/analytics", getCareerAnalyticsHandler);
+router.get("/curriculum/topics/:slug", getCurriculumTopicHandler);
+router.put("/curriculum/topics/:slug/notes", saveTopicNoteHandler);
+router.post("/curriculum/topics/:slug/assess", submitTopicAssessmentHandler);
+router.get("/curriculum/topics/:slug/mastery", getTopicMasteryHandler);
+router.get("/learning/today", getTodayLearningHandler);
+router.post("/learning/recover", recoverScheduleHandler);
+router.post("/revision/:slug/complete", completeRevisionHandler);
+router.post("/mentor/ask", askAiMentorHandler);
 
 router.get("/applications", listApplications);
 router.post("/applications", createApplication);

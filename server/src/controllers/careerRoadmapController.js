@@ -12,6 +12,16 @@ import SkillProfile from "../models/SkillProfile.js";
 import User from "../models/User.js";
 import UserActivity from "../models/UserActivity.js";
 import { generatePersonalizedRoadmap } from "../services/roadmapEngine.js";
+import {
+  getTopicDetailForUser,
+  saveUserTopicNote,
+  submitTopicAssessment,
+} from "../services/curriculumService.js";
+import { computeAdaptiveAnalytics } from "../services/adaptiveEngine.js";
+import { applyJdModulesToRoadmap, previewJdToRoadmap } from "../services/jdRoadmapService.js";
+import { applyScheduleRecovery, getTodayScheduleAndFeasibility } from "../services/schedulerService.js";
+import { completeSpacedRevision, computeAndSaveTopicMastery } from "../services/masteryService.js";
+import { askAiMentor } from "../services/aiMentorService.js";
 
 function computeNextSteps({ profile, roadmap, phases, modules, tasks, latestAssessment }) {
   const steps = [];
@@ -193,6 +203,15 @@ async function buildDashboardPayload(userId, user) {
     estimatedRemainingHours,
   };
 
+  const adaptive = await computeAdaptiveAnalytics({
+    userId,
+    roadmap,
+    phases: enrichedPhases,
+    modules,
+    tasks,
+    skills,
+  });
+
   return {
     profile,
     roadmap,
@@ -204,6 +223,9 @@ async function buildDashboardPayload(userId, user) {
     nextSteps,
     latestAssessment,
     skills,
+    revisionQueue: adaptive.revisionQueue,
+    recommendations: adaptive.recommendations,
+    analytics: adaptive.analytics,
     resumes: resumes.map((r) => ({ _id: r._id, fileName: r.fileName || "Resume", createdAt: r.createdAt })),
   };
 }
@@ -237,6 +259,7 @@ export async function saveCareerProfile(req, res, next) {
       customTargetRole,
       selfAssessedSkills,
       learningPreferences,
+      careerPreferences,
       additionalInfo,
     } = req.body;
 
@@ -253,6 +276,7 @@ export async function saveCareerProfile(req, res, next) {
           customTargetRole: customTargetRole || "",
           selfAssessedSkills: Array.isArray(selfAssessedSkills) ? selfAssessedSkills : [],
           learningPreferences: learningPreferences || {},
+          careerPreferences: careerPreferences || {},
           additionalInfo: additionalInfo || {},
           setupCompleted: true,
         },
@@ -386,8 +410,24 @@ export async function updateModuleStatus(req, res, next) {
       status: phaseStatus,
     });
 
-    // Recalculate overall roadmap progress
+    // Recalculate overall roadmap progress & auto-unlock dependent modules
     const allModules = await LearningModule.find({ roadmapId: mod.roadmapId, userId: req.user._id });
+    if (status === "completed") {
+      const doneSet = new Set(
+        allModules.filter((m) => m.status === "completed").map((m) => m.title.toLowerCase())
+      );
+      for (const candidate of allModules) {
+        if (candidate.status === "locked") {
+          const allPrereqsMet = (candidate.prerequisites || []).every((p) =>
+            doneSet.has(p.toLowerCase())
+          );
+          if (allPrereqsMet) {
+            candidate.status = "available";
+            await candidate.save();
+          }
+        }
+      }
+    }
     const allDone = allModules.filter((m) => m.status === "completed").length;
     const overallProgress =
       allModules.length > 0 ? Math.round((allDone / allModules.length) * 100) : 0;
@@ -439,6 +479,15 @@ export async function toggleLearningTask(req, res, next) {
     const task = await LearningTask.findOne({ _id: taskId, userId: req.user._id });
     if (!task) return res.status(404).json({ message: "Task not found." });
 
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (task.scheduledDate && task.scheduledDate > todayStr) {
+      return res.status(403).json({
+        locked: true,
+        scheduledDate: task.scheduledDate,
+        message: `This task is scheduled for ${task.scheduledDate} and is locked until then.`,
+      });
+    }
+
     const nextCompleted = !task.completed;
     task.completed = nextCompleted;
     task.status = nextCompleted ? "completed" : "pending";
@@ -480,6 +529,137 @@ export async function getRoadmapHistory(req, res, next) {
       createdAt: -1,
     });
     return res.json({ roadmaps });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getCurriculumTopicHandler(req, res, next) {
+  try {
+    const detail = await getTopicDetailForUser(req.params.slug, req.user._id);
+    if (detail.locked) {
+      return res.status(403).json(detail);
+    }
+    if (!detail.topic) {
+      return res.status(404).json({ message: "Topic curriculum not found yet." });
+    }
+    return res.json(detail);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function saveTopicNoteHandler(req, res, next) {
+  try {
+    const note = await saveUserTopicNote(req.user._id, req.params.slug, req.body || {});
+    return res.json({ userNote: note });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function submitTopicAssessmentHandler(req, res, next) {
+  try {
+    const result = await submitTopicAssessment(
+      req.user._id,
+      req.params.slug,
+      req.body?.answers || []
+    );
+    if (!result) {
+      return res.status(404).json({ message: "No assessment questions found for this topic." });
+    }
+    return res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getCareerAnalyticsHandler(req, res, next) {
+  try {
+    const dashboard = await buildDashboardPayload(req.user._id, req.user);
+    return res.json({
+      analytics: dashboard.analytics,
+      recommendations: dashboard.recommendations,
+      revisionQueue: dashboard.revisionQueue,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function previewJdRoadmapHandler(req, res, next) {
+  try {
+    const preview = await previewJdToRoadmap(req.user._id, req.body?.jobDescription || "");
+    return res.json(preview);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function applyJdRoadmapHandler(req, res, next) {
+  try {
+    const result = await applyJdModulesToRoadmap(req.user._id, req.body?.approvedModules || []);
+    const dashboard = await buildDashboardPayload(req.user._id, req.user);
+    return res.json({ ...result, dashboard });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getTodayLearningHandler(req, res, next) {
+  try {
+    const budgetMinutes = req.query?.budgetMinutes ? Number(req.query.budgetMinutes) : undefined;
+    const data = await getTodayScheduleAndFeasibility(req.user._id, { budgetMinutes });
+    return res.json(data);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function recoverScheduleHandler(req, res, next) {
+  try {
+    const data = await applyScheduleRecovery(
+      req.user._id,
+      req.body?.mode || "extend_deadline",
+      req.body?.dailyHours
+    );
+    return res.json(data);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getTopicMasteryHandler(req, res, next) {
+  try {
+    const mastery = await computeAndSaveTopicMastery(req.user._id, req.params.slug);
+    return res.json(mastery);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function completeRevisionHandler(req, res, next) {
+  try {
+    const result = await completeSpacedRevision(
+      req.user._id,
+      req.params.slug,
+      req.body?.performanceOk !== false
+    );
+    return res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function askAiMentorHandler(req, res, next) {
+  try {
+    const reply = await askAiMentor({
+      userId: req.user._id,
+      topicSlug: req.body?.topicSlug,
+      question: req.body?.question,
+      mode: req.body?.mode || "tutor",
+    });
+    return res.json(reply);
   } catch (err) {
     next(err);
   }

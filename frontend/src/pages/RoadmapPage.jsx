@@ -18,13 +18,27 @@ import {
   Search,
   Lock,
   ExternalLink,
+  Briefcase,
+  X,
 } from "lucide-react";
 import {
+  applyJdRoadmap,
+  fetchProgrammingLanguages,
   fetchRoadmapDashboard,
+  fetchSubjects,
   generateCareerRoadmap,
+  previewJdRoadmap,
   toggleRoadmapTask,
   updateRoadmapModuleStatus,
 } from "../services/api";
+
+function toSlug(title) {
+  return String(title || "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export default function RoadmapPage() {
   const [data, setData] = useState(null);
@@ -35,8 +49,25 @@ export default function RoadmapPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [difficultyFilter, setDifficultyFilter] = useState("All");
+  const [jdModalOpen, setJdModalOpen] = useState(false);
+  const [jdText, setJdText] = useState("");
+  const [jdPreview, setJdPreview] = useState(null);
+  const [jdSelected, setJdSelected] = useState({});
+  const [jdLoading, setJdLoading] = useState(false);
   const [error, setError] = useState("");
   const [statusMsg, setStatusMsg] = useState("");
+  const [a2zSection, setA2zSection] = useState("career"); // "career" | "languages" | "courses"
+  const [languagesList, setLanguagesList] = useState([]);
+  const [coursesList, setCoursesList] = useState([]);
+
+  useEffect(() => {
+    fetchProgrammingLanguages()
+      .then((res) => setLanguagesList(res.languages || []))
+      .catch(() => {});
+    fetchSubjects({ publishedOnly: "true" })
+      .then((res) => setCoursesList(res.subjects || []))
+      .catch(() => {});
+  }, []);
 
   const loadDashboard = async () => {
     setLoading(true);
@@ -128,6 +159,43 @@ export default function RoadmapPage() {
     setExpandedModules(mNext);
   };
 
+  const handleJdAnalyze = async () => {
+    setJdLoading(true);
+    setError("");
+    try {
+      const prev = await previewJdRoadmap(jdText);
+      setJdPreview(prev);
+      const sel = {};
+      (prev.proposedModules || []).forEach((m) => {
+        sel[m.moduleTitle] = true;
+      });
+      setJdSelected(sel);
+    } catch (err) {
+      setError(err?.response?.data?.message || err.message || "Failed to analyze job description.");
+    } finally {
+      setJdLoading(false);
+    }
+  };
+
+  const handleJdApprove = async () => {
+    if (!jdPreview?.proposedModules?.length) return;
+    const approved = jdPreview.proposedModules.filter((m) => jdSelected[m.moduleTitle]);
+    setJdLoading(true);
+    setError("");
+    try {
+      const res = await applyJdRoadmap(approved);
+      if (res?.dashboard) setData(res.dashboard);
+      setStatusMsg(`Added ${res?.addedCount || 0} JD-aligned module(s) to your roadmap.`);
+      setJdModalOpen(false);
+      setJdPreview(null);
+      setJdText("");
+    } catch (err) {
+      setError(err?.response?.data?.message || err.message || "Failed to apply JD modules.");
+    } finally {
+      setJdLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="space-y-4">
@@ -206,6 +274,21 @@ export default function RoadmapPage() {
             <ClipboardCheck className="w-3 h-3 text-[#8E929B]" />
             Readiness Test
           </Link>
+          <Link
+            to="/roadmap/daily"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#26282C] bg-[#17191C] px-2.5 py-1 text-[11px] font-medium text-[#D1D5DB] hover:border-[#3A3D45]"
+          >
+            <Sparkles className="w-3 h-3 text-[#D4A853]" />
+            Daily Plan
+          </Link>
+          <button
+            type="button"
+            onClick={() => setJdModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#26282C] bg-[#17191C] px-2.5 py-1 text-[11px] font-medium text-[#D4A853] hover:border-[#D4A853]/60 cursor-pointer"
+          >
+            <Briefcase className="w-3 h-3" />
+            Tailor from JD
+          </button>
           <button
             type="button"
             disabled={generating}
@@ -217,6 +300,114 @@ export default function RoadmapPage() {
           </button>
         </div>
       </div>
+
+      {/* A2Z Career / Languages / Courses Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#23252A] bg-[#17191C] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: "career", label: `${metrics.targetJobRole || "Career"} A2Z Sheet` },
+            { id: "languages", label: `Programming Languages (${languagesList.length || 15})` },
+            { id: "courses", label: `Courses & Subjects (${coursesList.length})` },
+          ].map((tabItem) => (
+            <button
+              key={tabItem.id}
+              type="button"
+              onClick={() => setA2zSection(tabItem.id)}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer transition ${
+                a2zSection === tabItem.id
+                  ? "bg-[#26282C] text-white border border-[#3F4451]"
+                  : "border border-[#23252A] bg-[#111214] text-[#9CA3AF] hover:text-white"
+              }`}
+            >
+              {tabItem.label}
+            </button>
+          ))}
+        </div>
+        <span className="text-[11px] text-[#8E929B]">
+          Select your career track, programming language, or published course
+        </span>
+      </div>
+
+      {a2zSection === "languages" && (
+        <div className="rounded-2xl border border-[#23252A] bg-[#17191C] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-white">Select a Programming Language</h2>
+              <p className="text-xs text-[#8E929B]">
+                Click any language to open its Phases, Modules, Topics, and Code Examples.
+              </p>
+            </div>
+            <Link to="/languages" className="text-xs font-semibold text-[#D4A853] hover:underline">
+              Open Full Language Library →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {languagesList.map((lang) => (
+              <Link
+                key={lang.slug}
+                to={`/languages/${lang.slug}`}
+                className="rounded-xl border border-[#23252A] bg-[#111214] p-4 hover:border-[#3F4451] transition flex items-start justify-between gap-3"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg border border-[#2F3238] bg-[#17191C] flex items-center justify-center font-mono text-xs font-bold text-[#D4A853] shrink-0">
+                    {lang.shortCode}
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-white">{lang.name}</p>
+                    <p className="text-[11px] text-[#8E929B]">
+                      {lang.difficulty} • {lang.modulesCount} Modules • ~{lang.estimatedHours}h
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#8E929B] shrink-0 mt-1" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {a2zSection === "courses" && (
+        <div className="rounded-2xl border border-[#23252A] bg-[#17191C] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-white">Published Courses (Master Subject Library)</h2>
+              <p className="text-xs text-[#8E929B]">
+                All published subjects from the Master Subject Library appear here for selection.
+              </p>
+            </div>
+          </div>
+          {coursesList.length === 0 ? (
+            <div className="rounded-xl border border-[#23252A] bg-[#111214] p-6 text-center text-xs text-[#8E929B]">
+              No published courses yet. Admins can create and publish subjects in{" "}
+              <Link to="/admin/subjects" className="text-[#D4A853] underline">
+                Master Subject Library
+              </Link>
+              .
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {coursesList.map((course) => (
+                <div
+                  key={course._id}
+                  className="rounded-xl border border-[#23252A] bg-[#111214] p-4 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-bold text-white">{course.name}</span>
+                    <span className="text-[10px] text-[#D4A853]">v{course.currentVersion || 1}</span>
+                  </div>
+                  <p className="text-[11px] text-[#8E929B]">{course.category}</p>
+                  {course.description && (
+                    <p className="text-xs text-[#9CA3AF] line-clamp-2">{course.description}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {a2zSection === "career" && (
+        <>
 
       {/* TUF Sheet Hero: Left Title/Desc + Right Overall Progress Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -234,6 +425,14 @@ export default function RoadmapPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               {metrics.currentStreak || 0} day streak active
             </span>
+            <span className="text-[#8E929B]">
+              {data?.analytics?.weeklyMinutes || 0} min this week
+            </span>
+            {typeof data?.analytics?.avgTopicScore === "number" && (
+              <span className="text-[#D4A853] font-medium">
+                Avg Topic Score: {data.analytics.avgTopicScore}%
+              </span>
+            )}
             {roadmap?.roadmapVersion && (
               <span className="text-[#8E929B]">Sheet v{roadmap.roadmapVersion}</span>
             )}
@@ -334,6 +533,103 @@ export default function RoadmapPage() {
         </div>
       )}
 
+      {/* JD-to-Roadmap Modal */}
+      {jdModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl rounded-2xl border border-[#2A2D34] bg-[#141518] p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-[#D4A853]" />
+                Tailor Roadmap from Job Description
+              </h2>
+              <button
+                type="button"
+                onClick={() => setJdModalOpen(false)}
+                className="text-[#8E929B] hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <textarea
+              rows={4}
+              value={jdText}
+              onChange={(e) => setJdText(e.target.value)}
+              placeholder="Paste target job description (e.g. Seeking a Full Stack Developer with React, Node.js, Docker, SQL, and System Design)..."
+              className="w-full rounded-xl border border-[#26282C] bg-[#0D0E10] p-3 text-xs text-white focus:outline-none focus:border-[#2563EB]"
+            />
+
+            <button
+              type="button"
+              disabled={jdLoading || jdText.trim().length < 20}
+              onClick={handleJdAnalyze}
+              className="rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer"
+            >
+              {jdLoading ? "Analyzing JD..." : "Analyze JD Skill Gaps"}
+            </button>
+
+            {jdPreview && (
+              <div className="space-y-3 border-t border-[#23252A] pt-3">
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <span className="text-emerald-400">
+                    Matched: {jdPreview.matchedSkills?.join(", ") || "None"}
+                  </span>
+                  <span className="text-amber-300">
+                    Missing: {jdPreview.missingSkills?.join(", ") || "None"}
+                  </span>
+                </div>
+
+                {jdPreview.proposedModules?.length > 0 ? (
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-white">
+                      Review &amp; Approve Modules to Add:
+                    </p>
+                    {jdPreview.proposedModules.map((m) => (
+                      <label
+                        key={m.moduleTitle}
+                        className="flex items-start gap-2.5 rounded-xl border border-[#23252A] bg-[#17191C] p-3 text-xs cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={Boolean(jdSelected[m.moduleTitle])}
+                          onChange={(e) =>
+                            setJdSelected((prev) => ({
+                              ...prev,
+                              [m.moduleTitle]: e.target.checked,
+                            }))
+                          }
+                          className="mt-0.5"
+                        />
+                        <div>
+                          <p className="font-bold text-white">
+                            {m.moduleTitle}{" "}
+                            <span className="text-[10px] text-[#D4A853]">({m.priority})</span>
+                          </p>
+                          <p className="text-[11px] text-[#8E929B]">{m.reason}</p>
+                        </div>
+                      </label>
+                    ))}
+
+                    <button
+                      type="button"
+                      disabled={jdLoading}
+                      onClick={handleJdApprove}
+                      className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
+                    >
+                      Approve &amp; Add to Roadmap
+                    </button>
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#8E929B]">
+                    Your current skills already cover the detected JD requirements!
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Onboarding Banner */}
       {(!profile?.setupCompleted || !roadmap) && (
         <div className="rounded-2xl border border-[#2F3238] bg-[#17191C] p-5 flex flex-wrap items-center justify-between gap-4">
@@ -370,6 +666,36 @@ export default function RoadmapPage() {
               </button>
             )}
           </div>
+        </div>
+      )}
+
+      {/* Adaptive Recommendations & Revision Queue */}
+      {phases.length > 0 && (data?.recommendations?.length > 0 || data?.revisionQueue?.length > 0) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {(data.recommendations || []).slice(0, 3).map((rec) => (
+            <Link
+              key={rec.id}
+              to={rec.actionUrl}
+              className={`rounded-xl border p-3.5 flex items-center justify-between gap-3 transition ${
+                rec.type === "revision"
+                  ? "border-amber-700/60 bg-amber-950/30 hover:border-amber-500"
+                  : "border-[#23252A] bg-[#17191C] hover:border-[#3A3D45]"
+              }`}
+            >
+              <div className="min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4A853]">
+                  {rec.type === "revision"
+                    ? "Revision Due"
+                    : rec.type === "prerequisite"
+                    ? "Prerequisite Review"
+                    : "Recommended Next"}
+                </span>
+                <p className="text-xs font-bold text-white truncate mt-0.5">{rec.title}</p>
+                <p className="text-[11px] text-[#8E929B] truncate">{rec.reason}</p>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#D4A853] shrink-0" />
+            </Link>
+          ))}
         </div>
       )}
 
@@ -550,11 +876,25 @@ export default function RoadmapPage() {
                                 {mod.title}
                               </span>
                               {mod.status === "locked" && (
-                                <Lock className="w-3 h-3 text-[#6B7280] shrink-0" />
+                                <span className="inline-flex items-center gap-1 rounded-md bg-[#111214] border border-[#26282C] px-2 py-0.5 text-[10px] text-[#6B7280] shrink-0">
+                                  <Lock className="w-3 h-3" />
+                                  {mod.prerequisites?.length
+                                    ? `Requires: ${mod.prerequisites[0]}`
+                                    : "Locked"}
+                                </span>
                               )}
                             </div>
 
-                            <div className="flex items-center gap-4 shrink-0">
+                            <div className="flex items-center gap-3 shrink-0">
+                              {mod.status !== "locked" && (
+                                <Link
+                                  to={`/roadmap/topic/${toSlug(mod.title)}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="rounded-lg border border-[#2F3238] bg-[#202226] px-2.5 py-0.5 text-[11px] font-semibold text-[#D4A853] hover:border-[#D4A853]/60 transition"
+                                >
+                                  Open Lesson
+                                </Link>
+                              )}
                               <div className="w-28 sm:w-44 h-1.5 rounded-full bg-[#26282C] overflow-hidden hidden sm:block">
                                 <div
                                   className="h-full rounded-full bg-[#2563EB] transition-all"
@@ -693,8 +1033,18 @@ export default function RoadmapPage() {
                                   </div>
                                 ))
                               ) : (
-                                <div className="px-4 py-3 text-xs text-[#8E929B]">
-                                  No tasks in this module yet.
+                                <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E929B]">
+                                  <span>
+                                    {mod.concepts?.length
+                                      ? `Key concepts: ${mod.concepts.join(", ")}`
+                                      : "Open the lesson or click Regenerate to load tasks."}
+                                  </span>
+                                  <Link
+                                    to={`/roadmap/topic/${toSlug(mod.title)}`}
+                                    className="text-[#D4A853] font-semibold hover:underline"
+                                  >
+                                    Open Lesson →
+                                  </Link>
                                 </div>
                               )}
                             </div>
@@ -708,6 +1058,8 @@ export default function RoadmapPage() {
             );
           })}
         </div>
+      )}
+        </>
       )}
     </div>
   );

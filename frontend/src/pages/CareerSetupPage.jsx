@@ -39,17 +39,25 @@ const SKILL_CATALOG = {
 };
 
 const TARGET_ROLES = [
+  "Software Development Engineer",
   "Frontend Developer",
   "Backend Developer",
   "Full Stack Developer",
   "MERN Stack Developer",
   "Java Developer",
-  "Software Engineer",
-  "Data Analyst",
   "Python Developer",
-  "AI/ML Engineer",
+  "Data Analyst",
+  "Data Scientist",
+  "Machine Learning Engineer",
+  "AI Engineer",
   "DevOps Engineer",
+  "Cloud Engineer",
+  "Cybersecurity Engineer",
+  "Mobile App Developer",
+  "QA Automation Engineer",
 ];
+
+const PREFERRED_LANGUAGES = ["Java", "Python", "JavaScript", "C++"];
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const LEARNING_STYLES = ["Hands-on Projects", "Video & Guided", "Reading & Docs", "Mixed"];
@@ -89,9 +97,17 @@ export default function CareerSetupPage() {
     dailyHours: 2,
     preferredDays: ["Mon", "Tue", "Wed", "Thu", "Fri"],
     targetMonths: 3,
+    preferredLanguage: "Java",
     learningStyle: "Mixed",
     preferredDifficulty: "Balanced",
   });
+  const [careerPreferences, setCareerPreferences] = useState({
+    targetIndustry: "Product Tech",
+    targetCompanies: [],
+    preferredStack: [],
+    careerObjectives: "",
+  });
+  const [companyInput, setCompanyInput] = useState("");
   const [additionalInfo, setAdditionalInfo] = useState({
     existingProjects: [],
     internshipExperience: "",
@@ -121,6 +137,9 @@ export default function CareerSetupPage() {
           }
           if (p.learningPreferences?.dailyHours) {
             setLearningPreferences((prev) => ({ ...prev, ...p.learningPreferences }));
+          }
+          if (p.careerPreferences) {
+            setCareerPreferences((prev) => ({ ...prev, ...p.careerPreferences }));
           }
           if (p.additionalInfo) {
             setAdditionalInfo((prev) => ({
@@ -183,6 +202,7 @@ export default function CareerSetupPage() {
         customTargetRole: useCustomRole ? customTargetRole : "",
         selfAssessedSkills: selectedSkills,
         learningPreferences,
+        careerPreferences,
         additionalInfo: {
           ...additionalInfo,
           resumeId: additionalInfo.resumeId || null,
@@ -489,6 +509,112 @@ export default function CareerSetupPage() {
                 className="w-full rounded-xl border border-[#5525E8] px-4 py-2.5 text-xs text-[#15162B] focus:outline-none"
               />
             )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div>
+                <label className="block text-xs font-semibold text-[#15162B] mb-1">
+                  Target Industry
+                </label>
+                <input
+                  type="text"
+                  value={careerPreferences.targetIndustry}
+                  onChange={(e) =>
+                    setCareerPreferences((prev) => ({ ...prev, targetIndustry: e.target.value }))
+                  }
+                  placeholder="e.g. Product Tech, FinTech, SaaS"
+                  className="w-full rounded-xl border border-[#E7E7F5] px-3 py-2 text-xs text-[#15162B]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#15162B] mb-1">
+                  Preferred Coding Language
+                </label>
+                <select
+                  value={learningPreferences.preferredLanguage}
+                  onChange={(e) =>
+                    setLearningPreferences((prev) => ({
+                      ...prev,
+                      preferredLanguage: e.target.value,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-[#E7E7F5] px-3 py-2 text-xs text-[#15162B]"
+                >
+                  {PREFERRED_LANGUAGES.map((lang) => (
+                    <option key={lang} value={lang}>
+                      {lang}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#15162B] mb-1">
+                Target Companies (Optional)
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={companyInput}
+                  onChange={(e) => setCompanyInput(e.target.value)}
+                  placeholder="e.g. Amazon, Flipkart, TCS Digital"
+                  className="flex-1 rounded-xl border border-[#E7E7F5] px-3 py-2 text-xs text-[#15162B]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const v = companyInput.trim();
+                    if (!v) return;
+                    setCareerPreferences((prev) => ({
+                      ...prev,
+                      targetCompanies: [...new Set([...(prev.targetCompanies || []), v])],
+                    }));
+                    setCompanyInput("");
+                  }}
+                  className="rounded-xl border border-[#E7E7F5] px-3 py-2 text-xs font-semibold text-[#15162B]"
+                >
+                  Add
+                </button>
+              </div>
+              {careerPreferences.targetCompanies?.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {careerPreferences.targetCompanies.map((c) => (
+                    <span
+                      key={c}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#EFEFFF] px-2.5 py-0.5 text-[11px] text-[#15162B]"
+                    >
+                      {c}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCareerPreferences((prev) => ({
+                            ...prev,
+                            targetCompanies: prev.targetCompanies.filter((x) => x !== c),
+                          }))
+                        }
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#15162B] mb-1">
+                Career Objectives
+              </label>
+              <textarea
+                rows={2}
+                value={careerPreferences.careerObjectives}
+                onChange={(e) =>
+                  setCareerPreferences((prev) => ({ ...prev, careerObjectives: e.target.value }))
+                }
+                placeholder="e.g. Crack an SDE-1 product role within 4 months with strong DSA & system design."
+                className="w-full rounded-xl border border-[#E7E7F5] p-3 text-xs text-[#15162B]"
+              />
+            </div>
           </div>
         )}
 

@@ -4,6 +4,7 @@ import LearningModule from "../models/LearningModule.js";
 import LearningTask from "../models/LearningTask.js";
 import LearningProgress from "../models/LearningProgress.js";
 import Skill from "../models/Skill.js";
+import { getDistinctBlueprintForRole } from "./roleCurricula.js";
 
 // Structured curriculum blueprints per role
 const ROLE_BLUEPRINTS = {
@@ -396,197 +397,9 @@ const ROLE_BLUEPRINTS = {
   ],
 };
 
-// Build blueprints for other roles dynamically reusing shared quality structure
+// Build blueprints for all 16 career tracks via roleCurricula.js
 function getBlueprintForRole(targetRole) {
-  if (ROLE_BLUEPRINTS[targetRole]) return ROLE_BLUEPRINTS[targetRole];
-
-  const lower = (targetRole || "").toLowerCase();
-  if (lower.includes("frontend")) {
-    return [
-      ROLE_BLUEPRINTS["MERN Stack Developer"][0],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][2],
-      {
-        title: "TypeScript & Frontend Architecture",
-        description: "Add static typing, state management, and performance optimization.",
-        modules: [
-          {
-            title: "TypeScript for React Applications",
-            skillTag: "TypeScript",
-            difficulty: "Intermediate",
-            estimatedMinutes: 120,
-            whyItMatters: "TypeScript catches bugs at compile time and is standard in modern frontend teams.",
-            concepts: ["Interfaces vs Types", "Generics", "Type Narrowing", "Typed Props & Hooks"],
-            practicalTasks: ["Convert a React component module to strict TypeScript"],
-            commonMistakes: ["Overusing `any` instead of proper interfaces"],
-            interviewQuestions: ["Difference between `unknown` and `any`?", "Generics use cases"],
-            completionCriteria: ["Build a strictly typed form & API hook"],
-          },
-        ],
-      },
-      ROLE_BLUEPRINTS["MERN Stack Developer"][1],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][6],
-    ];
-  }
-
-  if (lower.includes("backend")) {
-    return [
-      ROLE_BLUEPRINTS["MERN Stack Developer"][0],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][3],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][4],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][1],
-      {
-        title: "Containerization & Production Deployment",
-        description: "Package backend services with Docker and automated testing.",
-        modules: [
-          {
-            title: "Docker, Environment Config & API Testing",
-            skillTag: "Docker",
-            difficulty: "Intermediate",
-            estimatedMinutes: 120,
-            whyItMatters: "Reproducible containers and automated tests are expected for backend roles.",
-            concepts: ["Dockerfile", "Docker Compose", "Integration Testing", "Logging"],
-            practicalTasks: ["Dockerize an Express/FastAPI service with healthchecks"],
-            commonMistakes: ["Running containers as root or leaking secrets in image layers"],
-            interviewQuestions: ["How do multi-stage Docker builds work?"],
-            completionCriteria: ["Build and run containerized API locally"],
-          },
-        ],
-      },
-      ROLE_BLUEPRINTS["MERN Stack Developer"][6],
-    ];
-  }
-
-  if (lower.includes("python") || lower.includes("ai") || lower.includes("ml") || lower.includes("data")) {
-    return [
-      {
-        title: "Python & Data Foundations",
-        description: "Master Pythonic patterns, OOP, data structures, and SQL.",
-        modules: [
-          {
-            title: "Pythonic Patterns, Generators & OOP",
-            skillTag: "Python",
-            difficulty: "Beginner",
-            estimatedMinutes: 120,
-            whyItMatters: "Clean Python is the backbone of backend APIs, data pipelines, and ML systems.",
-            concepts: ["List/Dict Comprehensions", "Generators & Iterators", "Decorators", "Type Hints", "OOP"],
-            practicalTasks: ["Build a streaming CSV parser using generators"],
-            commonMistakes: ["Mutable default arguments in functions"],
-            interviewQuestions: ["How do generators save memory?", "Explain Python's GIL"],
-            completionCriteria: ["Complete Pythonic utility module"],
-          },
-          {
-            title: "SQL, DBMS & Data Modeling",
-            skillTag: "DBMS",
-            difficulty: "Intermediate",
-            estimatedMinutes: 120,
-            whyItMatters: "SQL proficiency is mandatory for both Python backend and Data/ML roles.",
-            concepts: ["Joins", "GROUP BY & HAVING", "Window Functions", "Indexing"],
-            practicalTasks: ["Write 10 analytical SQL queries with joins and window functions"],
-            commonMistakes: ["Using WHERE instead of HAVING for aggregate filters"],
-            interviewQuestions: ["RANK vs DENSE_RANK vs ROW_NUMBER"],
-            completionCriteria: ["Solve 10 SQL query exercises"],
-          },
-        ],
-      },
-      {
-        title: lower.includes("data") || lower.includes("ai") || lower.includes("ml")
-          ? "Machine Learning & Applied Modeling"
-          : "FastAPI, REST Services & Async Workers",
-        description: "Build real-world Python services and predictive pipelines.",
-        modules: [
-          {
-            title: lower.includes("data") || lower.includes("ai") || lower.includes("ml")
-              ? "Feature Engineering, Scikit-learn & Evaluation"
-              : "FastAPI, Pydantic Validation & REST APIs",
-            skillTag: "Python",
-            difficulty: "Intermediate",
-            estimatedMinutes: 180,
-            whyItMatters: "Production-grade validation and leakage-free pipelines separate juniors from pros.",
-            concepts: lower.includes("data") || lower.includes("ai") || lower.includes("ml")
-              ? ["Train/Test Split", "Cross-Validation Pipelines", "Precision/Recall/F1", "TF-IDF & Embeddings"]
-              : ["FastAPI Routers", "Pydantic Models", "Dependency Injection", "Async Endpoints"],
-            practicalTasks: ["Build and evaluate an end-to-end pipeline or FastAPI service"],
-            commonMistakes: ["Data leakage before cross-validation split"],
-            interviewQuestions: ["Why use F1 over accuracy on imbalanced data?"],
-            completionCriteria: ["Deploy working endpoint or model evaluation report"],
-          },
-        ],
-      },
-      ROLE_BLUEPRINTS["MERN Stack Developer"][1],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][6],
-    ];
-  }
-
-  if (lower.includes("java")) {
-    return [
-      {
-        title: "Core Java & OOP Mastery",
-        description: "Master Java collections, streams, generics, and concurrency.",
-        modules: [
-          {
-            title: "Java Collections, Streams & JVM Internals",
-            skillTag: "Java",
-            difficulty: "Intermediate",
-            estimatedMinutes: 150,
-            whyItMatters: "Collections and equals/hashCode contracts are heavily tested in Java interviews.",
-            concepts: ["String Pool", "equals & hashCode", "HashMap internals", "Streams API", "Multithreading"],
-            practicalTasks: ["Implement a thread-safe LRU cache in Java"],
-            commonMistakes: ["Overriding equals() without hashCode()"],
-            interviewQuestions: ["How does HashMap handle collisions in Java 8+?"],
-            completionCriteria: ["Complete Java Collections coding lab"],
-          },
-        ],
-      },
-      ROLE_BLUEPRINTS["MERN Stack Developer"][1],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][4],
-      ROLE_BLUEPRINTS["MERN Stack Developer"][6],
-    ];
-  }
-
-  if (lower.includes("devops")) {
-    return [
-      {
-        title: "Linux, Git & Networking Foundations",
-        description: "Master shell scripting, process management, and TCP/IP networking.",
-        modules: [
-          {
-            title: "Linux CLI, Processes & Networking",
-            skillTag: "Operating Systems",
-            difficulty: "Beginner",
-            estimatedMinutes: 120,
-            whyItMatters: "Every cloud server and container runs on Linux.",
-            concepts: ["Permissions & Processes", "Shell Scripting", "DNS, HTTP, TLS", "SSH"],
-            practicalTasks: ["Write a bash health-check & log rotation script"],
-            commonMistakes: ["Ignoring file permissions or exit codes in scripts"],
-            interviewQuestions: ["How do you debug a slow or unreachable service on Linux?"],
-            completionCriteria: ["Complete Linux & networking lab"],
-          },
-        ],
-      },
-      {
-        title: "Docker, CI/CD & Orchestration",
-        description: "Containerize apps and automate build/test/deploy pipelines.",
-        modules: [
-          {
-            title: "Docker Multi-Stage Builds & GitHub Actions",
-            skillTag: "Docker",
-            difficulty: "Intermediate",
-            estimatedMinutes: 150,
-            whyItMatters: "Automated CI/CD and lean containers are core DevOps deliverables.",
-            concepts: ["Multi-stage Dockerfiles", "Docker Compose", "CI/CD Workflows", "Observability"],
-            practicalTasks: ["Containerize a full-stack app and configure a CI workflow"],
-            commonMistakes: ["Storing secrets in Dockerfiles or workflow YAML"],
-            interviewQuestions: ["How do you minimize Docker image size?"],
-            completionCriteria: ["Working multi-container setup + CI pipeline"],
-          },
-        ],
-      },
-      ROLE_BLUEPRINTS["MERN Stack Developer"][6],
-    ];
-  }
-
-  // Default Full Stack / Software Engineer blueprint
-  return ROLE_BLUEPRINTS["MERN Stack Developer"];
+  return getDistinctBlueprintForRole(targetRole, ROLE_BLUEPRINTS["MERN Stack Developer"]);
 }
 
 export async function generatePersonalizedRoadmap({
@@ -696,6 +509,27 @@ export async function generatePersonalizedRoadmap({
       modules,
     };
   });
+
+  // Dependency-aware prerequisite locking pass
+  const completedTitles = new Set();
+  const allTitles = new Set();
+  for (const p of preparedPhases) {
+    for (const m of p.modules) {
+      allTitles.add(m.title.toLowerCase());
+      if (m.status === "completed") completedTitles.add(m.title.toLowerCase());
+    }
+  }
+  for (const p of preparedPhases) {
+    for (const m of p.modules) {
+      if (m.status === "available" && Array.isArray(m.prerequisites) && m.prerequisites.length > 0) {
+        const unmet = m.prerequisites.some(
+          (reqTitle) =>
+            allTitles.has(reqTitle.toLowerCase()) && !completedTitles.has(reqTitle.toLowerCase())
+        );
+        if (unmet) m.status = "locked";
+      }
+    }
+  }
 
 const TOPIC_QUESTIONS_BANK = [
   {
@@ -999,6 +833,62 @@ const TOPIC_QUESTIONS_BANK = [
       { title: "Design Clean Database Schema & REST API", platform: "SmartHire AI", practiceUrl: "/projects", studyUrl: "https://www.geeksforgeeks.org/rest-api-introduction/" },
       { title: "Add Error Handling, Validation & README Docs", platform: "SmartHire AI", practiceUrl: "/projects", studyUrl: "https://www.makeareadme.com/" },
       { title: "Practice Project Architecture Round in AI Interview", platform: "SmartHire AI", practiceUrl: "/interview", studyUrl: "/career-dna" },
+    ],
+  },
+  {
+    match: /java|spring/i,
+    items: [
+      { title: "Java OOP, Abstract Class vs Interface & Exceptions", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/difference-between-abstract-class-and-interface-in-java/", studyUrl: "https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/" },
+      { title: "String Pool, Immutability & StringBuilder", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/string-pool-in-java/", studyUrl: "https://www.geeksforgeeks.org/java-lang-stringbuilder-class-in-java/" },
+      { title: "HashMap Internals, hashCode() & equals() Contract", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/internal-working-of-hashmap-java/", studyUrl: "https://www.geeksforgeeks.org/equals-hashcode-methods-java/" },
+      { title: "Java Streams API, Lambdas & Generics", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/stream-in-java/", studyUrl: "https://www.geeksforgeeks.org/generics-in-java/" },
+      { title: "Multithreading, ExecutorService & ConcurrentHashMap", difficulty: "Advanced", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/multithreading-in-java/", studyUrl: "https://www.geeksforgeeks.org/concurrenthashmap-in-java/" },
+      { title: "Spring Boot Dependency Injection, JPA & JWT Security", difficulty: "Advanced", platform: "Spring", practiceUrl: "https://spring.io/guides/gs/rest-service", studyUrl: "https://www.geeksforgeeks.org/spring-boot-dependency-injection/" },
+    ],
+  },
+  {
+    match: /python|pandas|scikit|machine learning|eda|rag|embeddings/i,
+    items: [
+      { title: "List vs Tuple vs Set vs Generator (yield)", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/generators-in-python/", studyUrl: "https://docs.python.org/3/tutorial/datastructures.html" },
+      { title: "Decorators, Context Managers & Python GIL", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/what-is-the-python-global-interpreter-lock-gil/", studyUrl: "https://www.geeksforgeeks.org/decorators-in-python/" },
+      { title: "Pandas DataFrames, GroupBy & Missing Data", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/", studyUrl: "https://www.geeksforgeeks.org/python-pandas-dataframe/" },
+      { title: "Scikit-learn Cross-Validation, F1 & Leakage Prevention", difficulty: "Intermediate", platform: "Scikit-learn", practiceUrl: "https://scikit-learn.org/stable/modules/cross_validation.html", studyUrl: "https://www.geeksforgeeks.org/cross-validation-machine-learning/" },
+      { title: "FastAPI Async Endpoints, Pydantic & RAG Embeddings", difficulty: "Advanced", platform: "FastAPI", practiceUrl: "https://fastapi.tiangolo.com/tutorial/", studyUrl: "https://www.sbert.net/" },
+    ],
+  },
+  {
+    match: /docker|kubernetes|linux|ci\/cd|cloud/i,
+    items: [
+      { title: "Linux Permissions, Processes (ps/top) & Bash Scripting", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/linux-commands-cheat-sheet/", studyUrl: "https://www.geeksforgeeks.org/shell-scripting-introduction/" },
+      { title: "Dockerfiles, Multi-Stage Builds & Docker Compose", difficulty: "Intermediate", platform: "Docker", practiceUrl: "https://docs.docker.com/get-started/", studyUrl: "https://www.geeksforgeeks.org/docker-tutorial/" },
+      { title: "GitHub Actions CI/CD & Automated Testing", difficulty: "Intermediate", platform: "GitHub", practiceUrl: "https://docs.github.com/en/actions", studyUrl: "https://www.geeksforgeeks.org/ci-cd-continuous-integration-and-continuous-delivery/" },
+      { title: "Kubernetes Pods, Services, Deployments & Scaling", difficulty: "Advanced", platform: "Kubernetes", practiceUrl: "https://kubernetes.io/docs/tutorials/kubernetes-basics/", studyUrl: "https://www.geeksforgeeks.org/kubernetes-tutorial/" },
+    ],
+  },
+  {
+    match: /cryptography|owasp|security|playwright|selenium|stlc|mobile/i,
+    items: [
+      { title: "OWASP Top 10: XSS, CSRF, SQLi & SSRF Prevention", difficulty: "Intermediate", platform: "OWASP", practiceUrl: "https://owasp.org/www-project-top-ten/", studyUrl: "https://www.geeksforgeeks.org/owasp-top-10-vulnerabilities/" },
+      { title: "Playwright / Selenium Page Object Model & API Testing", difficulty: "Intermediate", platform: "Playwright", practiceUrl: "https://playwright.dev/docs/intro", studyUrl: "https://www.geeksforgeeks.org/selenium-basics-components-features-uses-and-limitations/" },
+      { title: "Mobile Navigation, Offline Sync & Performance", difficulty: "Intermediate", platform: "React Native", practiceUrl: "https://reactnative.dev/docs/getting-started", studyUrl: "https://www.geeksforgeeks.org/react-native-introduction/" },
+    ],
+  },
+  {
+    match: /high-level design|scalability/i,
+    items: [
+      { title: "Load Balancing, CDN, API Gateway & Rate Limiting", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/load-balancing-in-system-design/", studyUrl: "https://www.geeksforgeeks.org/system-design-tutorial/" },
+      { title: "Caching Strategies, Redis & Consistent Hashing", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/consistent-hashing/", studyUrl: "https://www.geeksforgeeks.org/caching-system-design-concept-for-beginners/" },
+      { title: "CAP Theorem, DB Replication & Sharding", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/the-cap-theorem-in-dbms/", studyUrl: "https://www.geeksforgeeks.org/database-sharding-a-system-design-concept/" },
+      { title: "Design URL Shortener, WhatsApp & Notification System", difficulty: "Advanced", platform: "SmartHire AI", practiceUrl: "/roadmap/topic/high-level-design-and-scalability", studyUrl: "https://www.geeksforgeeks.org/how-to-design-a-tiny-url-or-url-shortener/" },
+    ],
+  },
+  {
+    match: /low-level design|design patterns/i,
+    items: [
+      { title: "SOLID Principles & Composition vs Inheritance", difficulty: "Beginner", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/solid-principle-in-programming-understand-with-real-life-examples/", studyUrl: "https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/" },
+      { title: "Creational Patterns (Singleton, Factory, Builder)", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/factory-method-for-designing-pattern/", studyUrl: "https://www.geeksforgeeks.org/singleton-design-pattern/" },
+      { title: "Behavioral & Structural Patterns (Strategy, Observer, Adapter)", difficulty: "Intermediate", platform: "GFG", practiceUrl: "https://www.geeksforgeeks.org/strategy-pattern-set-1/", studyUrl: "https://www.geeksforgeeks.org/observer-pattern-set-1-introduction/" },
+      { title: "Design Parking Lot, Splitwise & BookMyShow (Java LLD)", difficulty: "Advanced", platform: "SmartHire AI", practiceUrl: "/roadmap/topic/low-level-design-and-design-patterns", studyUrl: "https://www.geeksforgeeks.org/design-a-parking-lot-using-object-oriented-principles/" },
     ],
   },
 ];
